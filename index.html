@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write like you</title>
+<meta name="description" content="A playful writing studio for kids. Maple the fox teaches how to write about yourself with short lessons, games and a writing coach.">
+<meta name="theme-color" content="#ECE6FF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 112%22%3E%3Cpath d=%22M20 52 16 10 54 30z%22 fill=%22%23FF9547%22 stroke=%22%23FF9547%22 stroke-width=%226%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M100 52 104 10 66 30z%22 fill=%22%23FF9547%22 stroke=%22%23FF9547%22 stroke-width=%226%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M14 60C14 36 36 24 60 24s46 12 46 36c0 18-22 42-46 46C36 102 14 78 14 60z%22 fill=%22%23FF9547%22/%3E%3Cpath d=%22M60 106C40 102 20 84 15 66c14-4 30 6 45 20 15-14 31-24 45-20-5 18-25 36-45 40z%22 fill=%22%23fff%22/%3E%3Cellipse cx=%2244%22 cy=%2260%22 rx=%225.5%22 ry=%227%22 fill=%22%232A1B5E%22/%3E%3Cellipse cx=%2276%22 cy=%2260%22 rx=%225.5%22 ry=%227%22 fill=%22%232A1B5E%22/%3E%3Cellipse cx=%2260%22 cy=%2285%22 rx=%226%22 ry=%224.6%22 fill=%22%232A1B5E%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800;900&family=Lexend:wght@400;500;600;700&family=Playpen+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* A sticker-book journal on a gingham desk: one centered column, white paper pages, hard ink edges, one bright color per mission. */
+  --desk:#ECE6FF; --check:rgba(161,135,255,.13); --paper:#FFFFFF; --ink:#2A1B5E; --ink-soft:#655A94; --rule:#D8D0F4;
+  --pink:#FF5FA2; --sun:#FFCB3D; --mint:#2FD1B2; --sky:#52B4FA; --grape:#A187FF; --tang:#FF9547;
+  --good:#0A7A65; --hint:#B5500C;
+  --display:"Grandstander","Baloo 2","Chalkboard SE","Comic Sans MS",system-ui,sans-serif;
+  --body:"Lexend","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --hand:"Playpen Sans","Chalkboard SE","Comic Sans MS","Segoe Print",cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--desk) linear-gradient(90deg,var(--check) 50%,transparent 50%) 0 0/44px 44px;font:400 17px/1.55 var(--body);color:var(--ink);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(var(--check) 50%,transparent 50%) 0 0/44px 44px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;padding:8px clamp(16px,4vw,32px);background:rgba(236,230,255,.94);border-bottom:2.5px solid var(--ink);
+  --claude-color:var(--ink);--claude-background:transparent;--claude-font-family:var(--body);--claude-radius:999px;--claude-height:36px}
+.brand{display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px 6px 4px 0;font:800 clamp(19px,4.6vw,24px)/1 var(--display);letter-spacing:-.01em}
+.brand svg{width:34px;height:34px;flex:none}
+.top-gap{flex:1}
+.starpill{display:inline-flex;align-items:center;gap:5px;padding:5px 12px 5px 9px;background:var(--paper);border:2px solid var(--ink);border-radius:999px;font:700 15px/1 var(--body);font-variant-numeric:tabular-nums}
+.starpill svg{width:18px;height:18px}
+.mini{background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:6px 13px;font:600 14px/1.2 var(--body);white-space:nowrap}
+.mini:hover{background:#F6F2FF}
+.mini[aria-pressed="false"]{color:var(--ink-soft);border-style:dashed}
+
+main{max-width:960px;margin:0 auto;padding:26px clamp(16px,4vw,32px) 72px;outline:0}
+
+/* shared pieces */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--c,var(--sun));color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:11px 22px;font:800 18px/1.15 var(--display);box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s;text-align:center}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.alt{background:var(--paper)}
+.btn.big{font-size:20px;padding:14px 26px;width:100%}
+.btn[disabled]{background:#EEEAF8;color:var(--ink-soft);border-color:var(--ink-soft);box-shadow:none;transform:none;cursor:default}
+.bubble{position:relative;background:var(--paper);border:2.5px solid var(--ink);border-radius:26px;padding:18px 22px}
+.bubble::before{content:"";position:absolute;left:-11px;top:34px;width:18px;height:18px;background:var(--paper);border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);border-radius:0 0 0 4px}
+.bubble b{font-weight:700;background:linear-gradient(transparent 58%,rgba(255,203,61,.6) 58%)}
+.fox{flex:none;width:var(--f,120px);height:auto;display:block}
+.hand{font-family:var(--hand)}
+.lines{background:var(--paper) linear-gradient(transparent 33px,var(--rule) 33px) 0 6px/100% 34px;line-height:34px}
+.tag{display:inline-block;background:var(--c,var(--sun));border:2px solid var(--ink);border-radius:999px;padding:1px 11px;font:700 13px/1.5 var(--body)}
+.sticker{position:relative;display:inline-grid;place-items:center;width:var(--s,96px);height:var(--s,96px);flex:none}
+.sticker svg{position:relative;z-index:1;width:100%;height:100%;filter:drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 3px 2px rgba(42,27,94,.3))}
+.sticker.ghost{border:2.5px dashed #C9BFEF;border-radius:50%}
+.sticker.ghost svg{filter:grayscale(1) opacity(.2);transform:scale(.82)}
+.sticker.shiny::before{content:"";position:absolute;inset:-7%;border-radius:50%;background:conic-gradient(#FFD0E4,#FFF2A8,#C4F5E6,#CBE5FF,#E3D5FF,#FFD0E4);border:2px solid var(--ink);animation:spin 9s linear infinite}
+.sticker.shiny::after{content:"";position:absolute;z-index:2;right:-4%;top:-4%;width:26%;height:26%;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 1.8s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes twinkle{0%,100%{transform:scale(.5);opacity:.4}50%{transform:scale(1.15);opacity:1}}
+@keyframes wiggle{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px) rotate(-1.5deg)}50%{transform:translateX(6px) rotate(1.5deg)}80%{transform:translateX(-3px)}}
+@keyframes pop{0%{transform:scale(.86)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes stick{0%{transform:scale(2.6) rotate(-24deg);opacity:0}55%{transform:scale(.92) rotate(5deg);opacity:1}75%{transform:scale(1.06) rotate(-3deg)}100%{transform:scale(1) rotate(0)}}
+
+/* home */
+.hero{display:flex;align-items:flex-start;gap:clamp(14px,3vw,26px);margin-bottom:34px}
+.hero .fox{--f:clamp(88px,22vw,168px);margin-top:4px}
+.hero .bubble{flex:1;min-width:0;padding:clamp(18px,3vw,28px)}
+.hero h1{font-size:clamp(30px,6.4vw,50px);font-weight:900;letter-spacing:-.015em}
+.hero p{max-width:56ch;margin-top:10px}
+.hero .go{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.namerow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.namerow label{font-weight:600}
+.namerow input{flex:1 1 140px;min-width:0;max-width:240px;background:#FBFAFF;border:2.5px solid var(--ink);border-radius:14px;padding:9px 14px;font:600 18px/1.2 var(--hand)}
+.linkish{background:none;border:0;padding:0;font:500 14px/1.4 var(--body);color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 16px}
+.sec-h h2{font-size:clamp(24px,4.6vw,32px)}
+.sec-h p{color:var(--ink-soft);font-weight:500}
+.album{list-style:none;margin:0 0 44px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px 16px}
+.slot{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;height:100%;background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;padding:30px 12px 14px;text-align:center;box-shadow:5px 5px 0 rgba(42,27,94,.16);transition:transform .12s}
+.album li:nth-child(odd) .slot{transform:rotate(-.7deg)}
+.album li:nth-child(even) .slot{transform:rotate(.6deg)}
+.album li .slot:hover{transform:rotate(0) translateY(-3px)}
+.slot::before{content:"";position:absolute;top:-11px;left:50%;width:74px;height:22px;margin-left:-37px;background:var(--c) repeating-linear-gradient(135deg,rgba(255,255,255,.5) 0 6px,transparent 6px 12px);border:2px solid var(--ink);border-radius:3px;transform:rotate(-3deg)}
+.slot-n{position:absolute;left:10px;top:8px;font:800 15px/1 var(--display);color:var(--ink-soft)}
+.slot-t{font:800 18px/1.15 var(--display);margin-top:4px}
+.slot-b{font-size:14px;line-height:1.35;color:var(--ink-soft);flex:1}
+.chip{margin-top:6px;border-radius:999px;padding:2px 12px;font:700 13px/1.6 var(--body);border:2px solid var(--ink);background:var(--paper)}
+.chip.go{background:var(--c)}
+.chip.done{background:#D8F7EF}
+.closet{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;align-items:center;background:var(--paper);border:2.5px solid var(--ink);border-radius:24px;padding:20px clamp(16px,3vw,26px);margin-bottom:30px}
+.closet .fox{--f:118px;grid-row:span 2}
+.closet h2{font-size:24px}
+.closet h2+p{color:var(--ink-soft);font-size:15px;margin-top:2px}
+.looks{display:flex;flex-wrap:wrap;gap:10px}
+.look{background:#FBFAFF;border:2px solid var(--ink);border-radius:14px;padding:7px 13px;font:600 15px/1.3 var(--body);display:flex;flex-direction:column;align-items:flex-start}
+.look small{font:500 12.5px/1.3 var(--body);color:var(--ink-soft)}
+.look.on{background:var(--sun)}
+.look.on small{color:var(--ink)}
+.look.locked{border-style:dashed;color:var(--ink-soft)}
+.grown{font-size:14px;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;max-width:74ch}
+
+/* mission frame */
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:4px 0;margin-bottom:12px;font:600 15px/1.2 var(--body)}
+.back svg{width:16px;height:16px}
+.mhead{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-bottom:22px}
+.mhead-t{flex:1 1 220px;min-width:0}
+.mnum{font:700 15px/1.2 var(--body);color:var(--ink-soft)}
+.mhead h1{font-size:clamp(30px,6vw,46px);font-weight:900;letter-spacing:-.015em}
+.steps{display:flex;background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;padding:4px;gap:2px}
+.step{background:none;border:0;border-radius:999px;padding:7px 16px;font:700 15px/1.2 var(--body);color:var(--ink-soft);white-space:nowrap}
+.step.on{background:var(--c);color:var(--ink)}
+.step i{font-style:normal;color:var(--good);margin-left:4px}
+.page{background:var(--paper);border:2.5px solid var(--ink);border-radius:26px;padding:clamp(18px,3.4vw,32px);box-shadow:6px 6px 0 rgba(42,27,94,.16)}
+
+/* learn */
+.say{display:flex;align-items:flex-start;gap:16px;margin-bottom:22px}
+.say .fox{--f:clamp(64px,14vw,96px)}
+.say .bubble{flex:1;min-width:0;font-size:clamp(17px,2.6vw,19px);background:#FBFAFF;max-width:62ch}
+.say .bubble::before{background:#FBFAFF;top:26px}
+.demo{position:relative;border:2px solid var(--ink);border-radius:6px 18px 18px 6px;padding:22px 20px 14px 58px;margin:0 0 10px;font-size:clamp(18px,2.8vw,21px);min-height:118px;animation:pop .28s ease-out}
+.demo::before{content:"";position:absolute;left:40px;top:0;bottom:0;width:2px;background:rgba(255,95,162,.55)}
+.demo .tag{position:absolute;top:-14px;left:52px}
+.note{font-weight:500;color:var(--ink-soft);margin:0 0 16px;max-width:62ch}
+.stage-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-bottom:8px}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.legend span{border-radius:6px;padding:0 9px;font:600 14px/1.8 var(--body)}
+mark{color:inherit;border-radius:5px;padding:1px 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.a,.legend .a{background:rgba(255,203,61,.6)}
+mark.b,.legend .b{background:rgba(255,95,162,.3)}
+mark.c,.legend .c{background:rgba(47,209,178,.36)}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px;padding-top:20px;border-top:2px dashed var(--rule)}
+.dots{display:flex;gap:7px}
+.dots i{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);background:var(--paper)}
+.dots i.on{background:var(--c)}
+.proofs,.rules,.tools,.cups{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.proofs li,.tools li,.cups li,.rules li{display:grid;grid-template-columns:minmax(96px,auto) 1fr;gap:4px 16px;align-items:baseline;background:#FBFAFF;border:2px solid var(--rule);border-radius:16px;padding:11px 16px}
+.proofs b,.tools b,.cups b,.rules b{font:800 19px/1.3 var(--display)}
+.proofs span,.tools span{font-family:var(--hand)}
+.cups b{font-size:30px;line-height:1;color:var(--pink)}
+.cups li,.rules li{grid-template-columns:38px 1fr}
+.rules b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--c);border:2px solid var(--ink);font-size:17px}
+.sides{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.sides div{border:2px solid var(--ink);border-radius:16px;padding:10px 12px;background:var(--k)}
+.sides b{display:block;font:800 19px/1.2 var(--display)}
+.sides span{font-size:14px;line-height:1.35;display:block}
+.versus{display:grid;gap:8px}
+.versus p{font-family:var(--hand);font-size:18px}
+.versus .tag{font-family:var(--body);margin-right:8px}
+.tag.sleepy{background:#E4E0F2}
+.borrow{display:grid;gap:12px}
+.borrow div{background:#FBFAFF;border:2px solid var(--rule);border-radius:16px;padding:12px 16px;font-family:var(--hand);font-size:18px}
+.borrow small{display:block;font:600 13px/1.4 var(--body);color:var(--ink-soft)}
+.borrow u{text-decoration:none;background:rgba(255,203,61,.6);border-radius:4px;padding:0 2px}
+.ideas{display:flex;flex-wrap:wrap;gap:9px;list-style:none;margin:0;padding:0}
+.ideas li{background:var(--k,#FFF4CC);border:2px solid var(--ink);border-radius:999px;padding:5px 14px;font:500 15px/1.4 var(--body)}
+.ideas li:nth-child(3n+1){--k:#FFE0EE}.ideas li:nth-child(3n+2){--k:#D8F7EF}
+.plain{max-width:62ch;margin-top:14px}
+.plain.box{background:#FBFAFF;border:2px dashed var(--rule);border-radius:16px;padding:12px 16px}
+
+/* play */
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font:600 15px/1.2 var(--body);color:var(--ink-soft)}
+.pips{display:flex;gap:5px}
+.pips svg{width:20px;height:20px}
+.q{font-size:clamp(22px,4vw,28px);margin-bottom:16px;max-width:30ch}
+.ctx{background:#FFF7D6;border:2px solid var(--ink);border-radius:4px 16px 16px 16px;padding:12px 16px;margin-bottom:16px;font-size:18px;max-width:60ch}
+.opts{display:grid;gap:12px;max-width:680px}
+.opt,.plank{width:100%;text-align:left;background:var(--paper);border:2.5px solid var(--ink);border-radius:16px;padding:12px 16px;font:500 17px/1.45 var(--body);box-shadow:0 3px 0 var(--ink);transition:transform .08s}
+.opts.hand .opt,.plank{font-family:var(--hand)}
+.opts.wide{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.opts.wide .opt{text-align:center;font:700 19px/1.3 var(--display)}
+.opt:hover:not([disabled]),.plank:hover:not([disabled]){transform:translateY(-2px)}
+.opt.right{background:#D8F7EF;border-color:var(--good);box-shadow:0 3px 0 var(--good);animation:pop .3s}
+.opt.dead{background:#F3F0FA;color:var(--ink-soft);border-style:dashed;box-shadow:none;text-decoration:line-through;text-decoration-color:rgba(101,90,148,.5)}
+.opt[disabled]{cursor:default}
+.fb{min-height:1.6em;margin:16px 0;font-weight:600;max-width:62ch}
+.fb.good{color:var(--good)}
+.fb.hint{color:var(--hint)}
+.slots3{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px;max-width:680px}
+.slots3 li{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center}
+.slots3 .lab{font:800 16px/1.2 var(--display);border-radius:10px;padding:6px 8px;text-align:center}
+.slots3 li:nth-child(1) .lab{background:rgba(255,203,61,.6)}.slots3 li:nth-child(2) .lab{background:rgba(255,95,162,.3)}.slots3 li:nth-child(3) .lab{background:rgba(47,209,178,.36)}
+.plank.empty{display:block;border-style:dashed;border-color:#C9BFEF;box-shadow:none;color:var(--ink-soft);font:500 15px/1.6 var(--body)}
+.plank.bad{animation:wiggle .4s;border-color:var(--hint);box-shadow:0 3px 0 var(--hint)}
+.plank.ok{background:#D8F7EF;border-color:var(--good);box-shadow:0 3px 0 var(--good)}
+.pool{display:grid;gap:10px;max-width:680px;padding-top:14px;border-top:2px dashed var(--rule)}
+.pool:empty{display:none}
+.sortcard{display:grid;place-items:center;min-height:104px;max-width:520px;margin:0 auto 16px;background:#FFF7D6;border:2.5px solid var(--ink);border-radius:18px;padding:16px 20px;font-size:clamp(19px,3.4vw,24px);font-weight:600;text-align:center;box-shadow:5px 5px 0 rgba(42,27,94,.16);animation:pop .25s}
+.sortcard.wig{animation:wiggle .4s}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:12px;max-width:680px;margin:0 auto}
+.bin{display:flex;flex-direction:column;gap:8px;align-items:center;min-height:112px;background:var(--c);border:2.5px solid var(--ink);border-radius:18px;padding:12px 10px;box-shadow:0 4px 0 var(--ink)}
+.bin b{font:800 20px/1.1 var(--display)}
+.bin:active:not([disabled]){transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.pile{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.pile i{font:500 12.5px/1.5 var(--body);font-style:normal;background:rgba(255,255,255,.8);border-radius:8px;padding:0 7px;max-width:100%;overflow-wrap:anywhere}
+.left{text-align:center;margin-top:12px;color:var(--ink-soft);font-weight:500;font-size:15px}
+.hunt{border:2px solid var(--ink);border-radius:6px 18px 18px 6px;padding:8px 18px 12px 22px;font-size:clamp(19px,3.2vw,23px);max-width:700px}
+.tok{display:inline;background:none;border:0;border-radius:8px;padding:1px 4px;margin:0 -1px;font:inherit;line-height:inherit}
+button.tok:hover{background:rgba(161,135,255,.22)}
+.tok.slot{display:inline-block;width:1.1em;height:1.15em;vertical-align:-.2em;border:2px dashed #C9BFEF}
+.tok.wig{display:inline-block;animation:wiggle .4s}
+.tok.found{background:#D8F7EF}
+.tok.found s{color:var(--ink-soft);margin-right:5px;text-decoration-thickness:2px}
+.tok.found b{font-weight:600;color:var(--good)}
+.summary{text-align:center;display:grid;justify-items:center;gap:14px;padding:10px 0}
+.summary .fox{--f:120px}
+.summary h2{font-size:clamp(26px,5vw,36px)}
+.bigstars{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.bigstars svg{width:34px;height:34px}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* write */
+.write{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;align-items:start}
+.asks{font-weight:600;color:var(--ink-soft)}
+.prompt{font-size:clamp(24px,4.4vw,32px);margin:4px 0 12px}
+.aside{font-size:15px;color:var(--ink-soft);margin-bottom:12px;max-width:58ch}
+.helpers{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.sticky{background:#FFF1B8;border:2px solid var(--ink);border-radius:3px 14px 14px 14px;padding:10px 14px;margin-bottom:12px;font-family:var(--hand);transform:rotate(-.5deg);animation:pop .25s}
+.starter{background:#FBFAFF;border:2px dashed var(--ink-soft);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-family:var(--hand)}
+.starter small{display:block;font:500 13.5px/1.4 var(--body);color:var(--ink-soft);margin-top:4px}
+textarea.lines{display:block;width:100%;min-height:218px;resize:vertical;border:2.5px solid var(--ink);border-radius:6px 18px 18px 6px;padding:6px 16px 6px 22px;font:400 19px/34px var(--hand);background-attachment:local}
+textarea::placeholder,input::placeholder{color:#A69DCB}
+.count{margin-top:8px;font:500 14.5px/1.4 var(--body);color:var(--ink-soft)}
+.w-side{background:#FBFAFF;border:2px solid var(--rule);border-radius:22px;padding:18px;display:grid;gap:14px}
+.w-side h3{font-size:22px}
+.glow{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.glow li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;font:500 15.5px/1.35 var(--body);color:var(--ink-soft)}
+.glow svg{width:28px;height:28px}
+.glow li.on{color:var(--ink);font-weight:600}
+.glow li.on svg{animation:pop .3s}
+.coach{display:flex;gap:12px;align-items:flex-start}
+.coach .fox{--f:58px}
+.coach .bubble{flex:1;min-width:0;padding:10px 14px;border-radius:18px;font-size:15.5px;line-height:1.45;border-width:2px}
+.coach .bubble::before{top:16px;left:-9px;width:14px;height:14px;border-width:2px}
+.need{font:500 14px/1.4 var(--body);color:var(--ink-soft);text-align:center;margin-top:-4px}
+/* word picker */
+.tray{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.pickslot{border:2.5px dashed #C9BFEF;border-radius:18px;padding:12px;min-height:112px;display:grid;gap:8px;align-content:start}
+.pickslot.full{border:2.5px solid var(--ink);background:#FFF7D6}
+.pickslot .w{display:flex;justify-content:space-between;align-items:center;gap:8px;font:800 21px/1.1 var(--display);overflow-wrap:anywhere}
+.pickslot .x{flex:none;background:var(--paper);border:2px solid var(--ink);border-radius:50%;width:28px;height:28px;padding:0;font:700 15px/1 var(--body)}
+.pickslot textarea{display:block;width:100%;min-height:62px;resize:vertical;background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:6px 10px;font:400 15.5px/1.4 var(--hand)}
+.pickslot em{font-style:normal;color:var(--ink-soft);font-size:15px}
+.bank h3{font-size:19px;margin:14px 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.bank h3 small{font:500 14px/1.3 var(--body);color:var(--ink-soft)}
+.wordchips{display:flex;flex-wrap:wrap;gap:8px}
+.wchip{background:var(--k);border:2px solid var(--ink);border-radius:999px;padding:5px 14px;font:600 16px/1.3 var(--body)}
+.wchip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.own{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.own input{flex:1 1 160px;min-width:0;max-width:260px;border:2px solid var(--ink);border-radius:12px;padding:8px 12px;font:500 16px/1.3 var(--hand);background:var(--paper)}
+/* by hand + notebook */
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.picks .mini[aria-pressed="true"]{background:var(--sun)}
+.model{border:2px solid var(--ink);border-radius:6px 18px 18px 6px;padding:8px 18px 10px 22px;font-size:19px;white-space:pre-wrap;overflow-wrap:anywhere}
+.planner{background:#E6F4FF;border:2px solid var(--ink);border-radius:14px;padding:10px 14px;margin:12px 0;font-size:15.5px}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ticks label{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font:500 15.5px/1.4 var(--body);cursor:pointer}
+.ticks input{appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:0;border:2.5px solid var(--ink);border-radius:8px;background:var(--paper);display:grid;place-items:center;cursor:pointer}
+.ticks input:checked{background:var(--mint)}
+.ticks input:checked::after{content:"";width:12px;height:7px;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(-45deg) translate(1px,-1px)}
+.leaf{margin-bottom:18px}
+.leaf-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:6px}
+.leaf-h h2{font-size:20px;flex:1;min-width:0}
+.leaf .model.empty{color:var(--ink-soft);font-family:var(--body);font-size:16px;background:#FBFAFF;border-style:dashed}
+.booktop{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+
+/* extras */
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);z-index:40;background:var(--ink);color:#fff;border-radius:999px;padding:10px 20px;font:600 15px/1.35 var(--body);max-width:min(92vw,520px);text-align:center;transition:transform .25s,opacity .25s;pointer-events:none;opacity:0;visibility:hidden}
+#toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+#party{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(42,27,94,.55);overflow:auto}
+#party[hidden]{display:none}
+.party-card{width:min(100%,440px);background:var(--paper);border:3px solid var(--ink);border-radius:30px;padding:28px 24px 24px;text-align:center;display:grid;justify-items:center;gap:12px;box-shadow:8px 8px 0 var(--ink)}
+.party-card .sticker{--s:150px;animation:stick .7s cubic-bezier(.2,.8,.3,1.2) both}
+.party-card h2{font-size:34px;font-weight:900}
+.party-card .fox{--f:84px}
+#confetti{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
+
+@media (max-width:820px){
+  .album{grid-template-columns:repeat(2,1fr)}
+  .write,.booktop{grid-template-columns:1fr}
+  .sides{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .hero{flex-direction:column;align-items:stretch;gap:4px}
+  .hero .fox{align-self:flex-start;margin-left:14px}
+  .hero .bubble::before{left:46px;top:-11px;transform:rotate(135deg)}
+  .steps{width:100%}.step{flex:1;padding:7px 6px}
+  .closet{grid-template-columns:1fr}.closet .fox{grid-row:auto;--f:92px}
+  .slots3 li{grid-template-columns:1fr;gap:4px}.slots3 .lab{justify-self:start;padding:2px 10px}
+  .tray{grid-template-columns:1fr}
+  .proofs li,.tools li{grid-template-columns:1fr}
+  .say{gap:10px}.say .bubble{padding:13px 15px}
+  .demo{padding-left:44px}.demo::before{left:28px}.demo .tag{left:38px}
+  .mini{padding:6px 10px}
+}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <button class="brand" type="button" data-act="home" aria-label="Write like you, back to the sticker book">
+    <svg viewBox="0 0 120 112" aria-hidden="true"><path d="M20 52 16 10 54 30z" fill="#FF9547" stroke="#FF9547" stroke-width="6" stroke-linejoin="round"/><path d="M100 52 104 10 66 30z" fill="#FF9547" stroke="#FF9547" stroke-width="6" stroke-linejoin="round"/><path d="M14 60C14 36 36 24 60 24s46 12 46 36c0 18-22 42-46 46C36 102 14 78 14 60z" fill="#FF9547"/><path d="M60 106C40 102 20 84 15 66c14-4 30 6 45 20 15-14 31-24 45-20-5 18-25 36-45 40z" fill="#fff"/><ellipse cx="44" cy="60" rx="5.5" ry="7" fill="#2A1B5E"/><ellipse cx="76" cy="60" rx="5.5" ry="7" fill="#2A1B5E"/><ellipse cx="60" cy="85" rx="6" ry="4.6" fill="#2A1B5E"/></svg>
+    <span>Write like you</span>
+  </button>
+  <span class="top-gap"></span>
+  <span class="starpill" title="Stars you have earned"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17.4 6.1 20.7l1.300-6.600L2.500 9.500l6.600-.800z" fill="#FFCB3D" stroke="#2A1B5E" stroke-width="1.8" stroke-linejoin="round"/></svg><b id="starN">0</b><span class="sr">stars</span></span>
+  <button class="mini" type="button" data-act="sound" id="soundBtn" aria-pressed="true">Sound on</button>
+</header>
+<main id="app" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="party" hidden></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const INK='#2A1B5E';
+
+/* ---------- saved progress (this browser only) ---------- */
+const KEY='write-like-you.v1';
+const S=(()=>{let d={};try{d=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+  return Object.assign({name:'',sound:true,wear:'',m:{},words:[],proofs:{},hand:{pick:'',ticks:[]},book:[]},d)})();
+let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},120)};
+const ms=id=>S.m[id]||(S.m[id]={});
+
+/* ---------- drawings ---------- */
+const spark=(x,y,r,f)=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}z" fill="${f}"/>`;
+const face=(x,y)=>`<ellipse cx="${x-8}" cy="${y}" rx="3" ry="4" fill="${INK}"/><ellipse cx="${x+8}" cy="${y}" rx="3" ry="4" fill="${INK}"/><path d="M${x-6} ${y+8}q6 6 12 0" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/><circle cx="${x-15}" cy="${y+7}" r="3.5" fill="#FF8FB8" opacity=".75"/><circle cx="${x+15}" cy="${y+7}" r="3.5" fill="#FF8FB8" opacity=".75"/>`;
+const ART={
+ star:`<path d="M50 9 61.5 35.5 90 38.5 68.5 57.5 75 86 50 71.5 25 86 31.5 57.5 10 38.5 38.5 35.5z" fill="#FFCB3D" stroke="#FFCB3D" stroke-width="9" stroke-linejoin="round"/>${face(50,48)}`,
+ rainbow:`<g fill="none" stroke-width="9.5"><path d="M14 72a36 36 0 0 1 72 0" stroke="#FF5FA2"/><path d="M23.5 72a26.500 26.500 0 0 1 53 0" stroke="#FFCB3D"/><path d="M33 72a17 17 0 0 1 34 0" stroke="#52B4FA"/></g><g fill="#EEF1FF"><circle cx="12" cy="76" r="8"/><circle cx="23" cy="71" r="10"/><circle cx="34" cy="77" r="8"/><rect x="10" y="74" width="26" height="10" rx="5"/><circle cx="66" cy="77" r="8"/><circle cx="77" cy="71" r="10"/><circle cx="88" cy="76" r="8"/><rect x="64" y="74" width="26" height="10" rx="5"/></g>`,
+ sun:`<g stroke="#FFCB3D" stroke-width="5.5" stroke-linecap="round"><path d="M58 6v9M84 16l-6 7M95 40h-9M32 16l6 7M21 40h9"/></g><circle cx="58" cy="42" r="22" fill="#FFCB3D"/>${face(58,38)}<g fill="#E3F1FF"><circle cx="28" cy="74" r="13"/><circle cx="47" cy="67" r="17"/><circle cx="68" cy="75" r="12"/><rect x="26" y="73" width="44" height="14" rx="7"/></g>`,
+ lens:`<path d="M61 61 85 85" stroke="#7B5CFF" stroke-width="12" stroke-linecap="round"/><circle cx="42" cy="42" r="26" fill="#E2FBF5" stroke="#2FD1B2" stroke-width="9"/>${spark(42,42,15,'#FFCB3D')}${spark(57,27,5,'#fff')}`,
+ balloon:`<path d="M50 6c20 0 30 15 30 30 0 16-14 28-22 36H42C34 64 20 52 20 36 20 21 30 6 50 6z" fill="#A187FF"/><path d="M50 6c9 0 13 15 13 30 0 16-5 28-8 36H45c-3-8-8-20-8-36C37 21 41 6 50 6z" fill="#FF5FA2"/><path d="M50 6c3 0 4 15 4 30 0 16-1.500 28-2.500 36h-3C47.500 64 46 52 46 36c0-15 1-30 4-30z" fill="#FFCB3D"/><path d="M43 72l2 10M57 72l-2 10" stroke="${INK}" stroke-width="2"/><rect x="41" y="81" width="18" height="13" rx="3.500" fill="#FF9547"/>`,
+ cupcake:`<path d="M28 56h44l-6 34H34z" fill="#52B4FA"/><path d="M39 58l2.500 30M50 58v30M61 58l-2.500 30" stroke="#fff" stroke-width="2.500" opacity=".75"/><path d="M22 58c-5-10 5-19 14-15 0-13 28-13 28 0 9-4 19 5 14 15z" fill="#FF8FB8"/><circle cx="50" cy="25" r="7.500" fill="#FF3D6E"/><path d="M50 18q3-8 9-8" fill="none" stroke="#0A7A65" stroke-width="2.400" stroke-linecap="round"/><g stroke-width="3.200" stroke-linecap="round"><path d="M33 49l4 2" stroke="#FFCB3D"/><path d="M45 41l4-2" stroke="#2FD1B2"/><path d="M57 47l4 2" stroke="#fff"/><path d="M66 51l3-3" stroke="#A187FF"/><path d="M42 51l2-4" stroke="#52B4FA"/></g>`,
+ pencil:`<g transform="rotate(-40 50 52)"><rect x="12" y="43" width="13" height="18" rx="4.500" fill="#FF8FB8"/><rect x="23" y="43" width="8" height="18" fill="#C9C3E6"/><rect x="31" y="43" width="41" height="18" fill="#FFCB3D"/><path d="M31 49h41M31 55h41" stroke="#F0B01E" stroke-width="1.500"/><path d="M72 43 92 52 72 61z" fill="#FFE2BD"/><path d="M84.500 48.600 92 52l-7.500 3.400z" fill="${INK}"/></g>${spark(78,74,9,'#FF5FA2')}${spark(24,24,7,'#52B4FA')}`,
+ crown:`<path d="M16 68 20 30 37 48 50 22 63 48 80 30 84 68z" fill="#FFCB3D" stroke="#FFCB3D" stroke-width="6" stroke-linejoin="round"/><rect x="13" y="66" width="74" height="16" rx="5.500" fill="#FF9547"/><circle cx="50" cy="74" r="4.200" fill="#FF5FA2"/><circle cx="30" cy="74" r="3.200" fill="#2FD1B2"/><circle cx="70" cy="74" r="3.200" fill="#52B4FA"/><circle cx="20" cy="29" r="4.800" fill="#FF5FA2"/><circle cx="50" cy="21" r="4.800" fill="#2FD1B2"/><circle cx="80" cy="29" r="4.800" fill="#52B4FA"/>`
+};
+const sticker=k=>`<svg viewBox="-4 -4 108 108" aria-hidden="true">${ART[k]}</svg>`;
+const WEAR={
+ bow:`<g transform="translate(31 27) rotate(-16)"><path d="M0 0-15-10v20zM0 0 15-10v20z" fill="#FF5FA2" stroke="${INK}" stroke-width="2.200" stroke-linejoin="round"/><circle r="5" fill="#FF8FB8" stroke="${INK}" stroke-width="2.200"/></g>`,
+ glasses:`<g fill="rgba(255,255,255,.38)" stroke="#7B5CFF" stroke-width="3.400"><circle cx="43" cy="60" r="12"/><circle cx="77" cy="60" r="12"/><path d="M55 59q5-4 10 0" fill="none"/></g>`,
+ flowers:`<g>${[[27,37,'#FF5FA2'],[42,28,'#fff'],[60,24,'#A187FF'],[78,28,'#fff'],[93,37,'#FF5FA2']].map(([x,y,f])=>`<circle cx="${x}" cy="${y}" r="7.500" fill="${f}" stroke="${INK}" stroke-width="1.600"/><circle cx="${x}" cy="${y}" r="2.800" fill="#FFCB3D"/>`).join('')}</g>`,
+ hat:`<path d="M60-8 43 27h34z" fill="#52B4FA" stroke="${INK}" stroke-width="2.200" stroke-linejoin="round"/><path d="M52 9l13 6M47 19l24 8" stroke="#FFCB3D" stroke-width="3.200" stroke-linecap="round"/><circle cx="60" cy="-8" r="5.500" fill="#FF5FA2" stroke="${INK}" stroke-width="2"/>`,
+ crown:`<path d="M40 29 36 4l12 11L60 0l12 15 12-11-4 25z" fill="#FFCB3D" stroke="${INK}" stroke-width="2.200" stroke-linejoin="round"/><circle cx="60" cy="20" r="3.200" fill="#FF5FA2"/><circle cx="48" cy="22" r="2.400" fill="#2FD1B2"/><circle cx="72" cy="22" r="2.400" fill="#52B4FA"/>`
+};
+function maple(mood,wear){
+  const w=wear===undefined?S.wear:wear;
+  const eyes=mood==='yay'
+   ?`<path d="M37 62q7-9 14 0M69 62q7-9 14 0" fill="none" stroke="${INK}" stroke-width="3.400" stroke-linecap="round"/>`
+   :`<ellipse cx="44" cy="60" rx="5.200" ry="6.800" fill="${INK}"/><ellipse cx="76" cy="60" rx="5.200" ry="6.800" fill="${INK}"/><circle cx="45.800" cy="57.200" r="2" fill="#fff"/><circle cx="77.800" cy="57.200" r="2" fill="#fff"/>`;
+  const mouth=mood==='yay'
+   ?`<path d="M52.500 90.500h15q-1 9-7.500 9t-7.500-9z" fill="${INK}"/><path d="M56 96.500q4-2.500 8 0-1.500 3-4 3t-4-3z" fill="#FF8FB8"/>`
+   :`<path d="M54 91q6 5.500 12 0" fill="none" stroke="${INK}" stroke-width="2.600" stroke-linecap="round"/>`;
+  return `<svg class="fox" viewBox="0 -16 120 126" role="img" aria-label="Maple the fox"><path d="M20 52 16 10 54 30z" fill="#FF9547" stroke="#FF9547" stroke-width="6" stroke-linejoin="round"/><path d="M26 42 24 20 43 31z" fill="#FFD3E2"/><path d="M100 52 104 10 66 30z" fill="#FF9547" stroke="#FF9547" stroke-width="6" stroke-linejoin="round"/><path d="M94 42 96 20 77 31z" fill="#FFD3E2"/><path d="M14 60C14 36 36 24 60 24s46 12 46 36c0 18-22 42-46 46C36 102 14 78 14 60z" fill="#FF9547"/><path d="M60 106C40 102 20 84 15 66c14-4 30 6 45 20 15-14 31-24 45-20-5 18-25 36-45 40z" fill="#fff"/><circle cx="29" cy="76" r="6" fill="#FF8FB8" opacity=".6"/><circle cx="91" cy="76" r="6" fill="#FF8FB8" opacity=".6"/>${eyes}<ellipse cx="60" cy="85" rx="5.600" ry="4.300" fill="${INK}"/>${mouth}${w&&WEAR[w]?WEAR[w]:''}</svg>`;
+}
+const STAR=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.200 6.600.800-4.900 4.600 1.300 6.600L12 17.400 6.100 20.700l1.300-6.600L2.500 9.500l6.600-.800z" fill="${on?'#FFCB3D':'#fff'}" stroke="${on?INK:'#C9BFEF'}" stroke-width="1.800" stroke-linejoin="round"/></svg>`;
+const BULB=on=>`<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11.500" fill="${on?'#FFCB3D':'#fff'}" stroke="${on?INK:'#C9BFEF'}" stroke-width="2"/>${on?`<path d="M8.500 14.500l3.700 3.700 7.300-7.700" fill="none" stroke="${INK}" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/>`:''}</svg>`;
+const BACK=`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2.500 4.500 8l5.500 5.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+/* ---------- the eight missions ---------- */
+const SIDES={head:['Head','how you think','#D9ECFF'],heart:['Heart','how you treat people','#FFE0EE'],hands:['Hands','how you get things done','#D8F7EF'],spark:['Spark','what makes you one of a kind','#FFF1B8']};
+const BANK={
+ head:['curious','imaginative','observant','logical','focused','inventive','clever','bookish','open-minded','studious'],
+ heart:['kind','loyal','patient','generous','caring','fair','encouraging','welcoming','honest','gentle','thoughtful'],
+ hands:['determined','organized','hardworking','careful','persistent','independent','responsible','reliable','prepared'],
+ spark:['adventurous','funny','creative','artistic','musical','athletic','cheerful','playful','brave','energetic','outgoing','calm']
+};
+const SLEEPY_WORDS=['nice','good','cool','fun','great','awesome','amazing','okay','ok','fine','normal','smart','pretty','best'];
+
+const MISSIONS=[
+{id:'words',title:'Sparkle words',blurb:'Pick four words that could only describe you.',c:'pink',st:'star',third:'Write',
+ learn:[
+  {say:`Describing words have a grown-up name: <b>adjectives</b>. Some adjectives are sleepy, like nice, good, cool and fun. They fit almost anybody, so they say very little about you.`,
+   btn:'Wake it up',stages:[
+    {tag:'Sleepy',text:`I am nice.`,note:`True, maybe. But a million other kids could say it too.`},
+    {tag:'Sparkle',text:`I am patient.`,note:`Now we know something real. Patient is one special kind of nice.`},
+    {tag:'Sparkle with proof',text:`I am patient. I taught my little brother the same card trick six times without getting grumpy.`,note:`A sparkle word plus proof. Only one kid in the world could have written that.`}]},
+  {say:`Here is my test for every describing word: <b>can you prove it?</b> Think of one thing you really did that shows it. No proof? Pick a different word.`,
+   extra:`<ul class="proofs"><li><b>curious</b><span>I took apart a flashlight to see how the switch works.</span></li><li><b>determined</b><span>I practiced my cartwheel every day for a month.</span></li><li><b>generous</b><span>I gave half of my sticker collection to my cousin.</span></li></ul>`},
+  {say:`You have lots of sides. Choose words from different ones, so your four words do not all say the same thing.`,
+   extra:`<div class="sides">${Object.values(SIDES).map(s=>`<div style="--k:${s[2]}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div><div class="versus"><p><span class="tag sleepy">One side, four times</span>happy, cheerful, joyful, smiley</p><p><span class="tag">Four sides</span>curious, loyal, determined, funny</p></div>`}
+ ],
+ play:[
+  {type:'sort',q:`Sleepy or sparkle? Sort each word.`,bins:['Sleepy','Sparkle'],binC:['grape','sun'],hint:`Ask yourself: could this word describe almost anybody?`,done:`Sorted! Sparkle words tell the reader something they can picture.`,
+   cards:[{t:'nice',b:0},{t:'adventurous',b:1},{t:'good',b:0},{t:'loyal',b:1},{t:'cool',b:0},{t:'observant',b:1}]},
+  {type:'choose',wide:1,q:`Which word does the proof show?`,ctx:`Ana takes apart old remotes to see what is inside. She asks "But why?" about ten times a day.`,
+   opts:[{t:'curious',ok:1,why:`Yes! Taking things apart and asking why is exactly what curious people do.`},{t:'nice',why:`Ana might be nice, but nothing in the story shows it. Which word matches what she does?`},{t:'tidy',why:`Hmm, taking remotes apart sounds a little messy! Look at what Ana keeps asking.`}]},
+  {type:'choose',wide:1,q:`Which word does the proof show?`,ctx:`Priya fell off the balance beam four times. She climbed back on five times.`,
+   opts:[{t:'determined',ok:1,why:`Right! Determined means you keep going when it gets hard.`},{t:'good',why:`Good at what? That word is too sleepy to tell us. Look at what Priya did after she fell.`},{t:'cautious',why:`Cautious means extra careful. Priya kept taking the risk!`}]},
+  {type:'choose',wide:1,q:`Which word does the proof show?`,ctx:`A new kid sat alone at lunch. Zoe scooted over and said, "Come sit with us!"`,
+   opts:[{t:'welcoming',ok:1,why:`Yes. Welcoming is a sparkly, exact kind of kind.`},{t:'cool',why:`Cool could mean anything. What exactly did Zoe do for the new kid?`},{t:'competitive',why:`Competitive is about wanting to win. Zoe was making room for someone.`}]},
+  {type:'choose',wide:1,q:`Which word does the proof show?`,ctx:`Mei color-codes her folders and packs her backpack the night before.`,
+   opts:[{t:'organized',ok:1,why:`Exactly. Mei has a system for everything.`},{t:'fun',why:`Mei may be fun, but folders do not prove it. What do color codes show?`},{t:'daring',why:`Daring means brave and bold. Packing early is something else.`}]},
+  {type:'choose',wide:1,q:`Which word does the proof show?`,ctx:`Lila turned a cardboard box into a puppet theater with curtains that open and close.`,
+   opts:[{t:'inventive',ok:1,why:`Yes! Inventive people make new things out of ordinary stuff.`},{t:'nice',why:`Sleepy word alert. What does building a theater from a box show?`},{t:'punctual',why:`Punctual means on time. This story is about making something.`}]},
+  {type:'choose',q:`Which set of four words shows four different sides of a person?`,
+   opts:[{t:'curious, loyal, determined, funny',ok:1,why:`Right. Head, heart, hands and spark. Now we see a whole person.`},{t:'happy, cheerful, joyful, smiley',why:`Those four all mean nearly the same thing. That is one side, four times.`},{t:'nice, good, cool, fun',why:`All four are sleepy words. They could be about anyone.`}]}
+ ]},
+
+{id:'because',title:'The because bridge',blurb:'Name your favorite subject, then build the why.',c:'sky',st:'rainbow',third:'Write',
+ learn:[
+  {say:`A good answer is a bridge. It carries your reader from your answer all the way to your reason. Watch me build one.`,
+   btn:'Add a plank',legend:['Answer','Because','Example'],stages:[
+    {tag:'Halfway',text:`My favorite subject is science.`,note:`The reader is stuck in the middle of the bridge. Why science?`},
+    {tag:'Wobbly',text:`My favorite subject is science because it is fun.`,note:`There is a because now, but fun is a sleepy word. What makes it fun?`},
+    {tag:'Strong',text:`<mark class="a">My favorite subject is science</mark> <mark class="b">because I love finding out why things happen.</mark> <mark class="c">Last month we built circuits, and when my bulb finally lit up, I cheered out loud.</mark>`,note:`Answer, because, example. Three planks make one strong bridge.`}]},
+  {say:`Stuck on your first sentence? <b>Borrow words from the question.</b> Then your reader knows what you are answering right away.`,
+   extra:`<div class="borrow"><div><small>Question</small>What is your <u>favorite subject</u>?<small style="margin-top:8px">Answer</small>My <u>favorite subject</u> is…</div><div><small>Question</small>What do you <u>like to do on weekends</u>?<small style="margin-top:8px">Answer</small>On <u>weekends, I like to</u>…</div></div>`},
+  {say:`The best example is a tiny story. One day, one project, or one moment you still remember.`,
+   btn:'Make it clearer',stages:[
+    {tag:'Blurry',text:`In art we do lots of things.`,note:`Which things? I cannot picture anything yet.`},
+    {tag:'Clear',text:`In art we made clay owls, and mine has huge surprised eyes because I pressed too hard with my thumb.`,note:`One small moment, and suddenly I can see it.`}]}
+ ],
+ play:[
+  {type:'order',q:`Build the bridge. Tap the sentences in the right order.`,labels:['Answer','Because','Example'],
+   planks:[`My favorite subject is art.`,`I love it because I can turn a blank page into anything I imagine.`,`Last week I painted a fox in rain boots, and my teacher hung it in the hallway.`],
+   hint:`Not quite. Which sentence simply tells the answer? Start with that one.`,done:`A strong bridge! Answer first, then the because, then a real example.`},
+  {type:'order',q:`Build another one. Tap the sentences in order.`,labels:['Answer','Because','Example'],
+   planks:[`Reading is my favorite subject.`,`I like it because books let me visit places I have never been.`,`Right now I am reading a mystery set in Egypt, and I keep guessing the ending wrong.`],
+   hint:`Close! The example is the tiny story. It goes last.`,done:`Perfect order. Your reader can cross without getting stuck.`},
+  {type:'choose',hand:1,q:`Pick the strongest because.`,ctx:`My favorite subject is math because…`,
+   opts:[{t:`…solving a tricky problem feels like cracking a secret code.`,ok:1,why:`Yes! Now we know what math feels like for this writer.`},{t:`…it is fun.`,why:`Fun how? That is a sleepy because. Find the one that explains.`},{t:`…I am good at it.`,why:`Being good at it is nice, but it does not say what you love about it.`}]},
+  {type:'choose',hand:1,q:`Pick the strongest because.`,ctx:`My favorite subject is music because…`,
+   opts:[{t:`…when our whole class sings in harmony, I get goosebumps.`,ok:1,why:`Goosebumps! That is a reason nobody else would write the same way.`},{t:`…we never get homework.`,why:`That is about what music does not have. What does this writer love about it?`},{t:`…it is cool.`,why:`Cool is a sleepy word. Which reason paints a picture?`}]},
+  {type:'choose',hand:1,q:`Which example is a tiny story?`,ctx:`I love social studies because I like learning how people lived long ago.`,
+   opts:[{t:`We made a model of a Viking longship, and I built the tiny shields.`,ok:1,why:`Yes. One project, one detail, and we can see it.`},{t:`We learn lots of stuff.`,why:`Stuff is blurry. Look for one real project.`},{t:`It is always really interesting.`,why:`That repeats the because. An example shows one moment.`}]}
+ ],
+ write:{prompt:`What is your favorite subject in school, and why?`,
+  sparks:[`Which class makes time fly?`,`What is one project or day you still remember?`,`What do you get to do in that class that you love?`,`Was there a moment when something finally clicked?`],
+  starter:`My favorite subject is ___ because ___. For example, ___.`,
+  checks:['subject','because','example','awake','sentences']}},
+
+{id:'flip',title:'Grumble flip',blurb:'Write about a tough subject, honestly and with hope.',c:'tang',st:'sun',third:'Write',
+ learn:[
+  {say:`Everybody has a subject that is harder to love. It is okay to say so! You just have to say it the right way.`,
+   btn:'Flip it',stages:[
+    {tag:'Grumble',text:`I hate spelling. It is boring and dumb.`,note:`Honest, but grumpy. And it never says what the real problem is.`},
+    {tag:'Honest',text:`Spelling is my least favorite subject because the rules keep tricking me. Why does "though" not rhyme with "tough"?`,note:`Much better. Boring was hiding the real reason: the rules are confusing.`},
+    {tag:'Honest and hopeful',text:`Spelling is my least favorite subject because the rules keep tricking me. Why does "though" not rhyme with "tough"? I keep a list of tricky words on my wall now, and I get more of them right every week.`,note:`That last sentence shows a kid who keeps trying. Readers remember that part.`}]},
+  {say:`When you want to write "boring," stop and play detective. <b>What is really going on?</b> Write that instead. It is more honest, and more interesting too.`,
+   extra:`<ul class="ideas"><li>It feels slow.</li><li>The rules confuse me.</li><li>I have to sit still for a long time.</li><li>I make lots of mistakes.</li><li>My hand gets tired.</li><li>I have not found the fun part yet.</li></ul>`},
+  {say:`Three rules for writing about a tough subject.`,
+   extra:`<ol class="rules" style="--c:var(--tang)"><li><b>1</b><span><strong>Be honest.</strong> "I love every subject" is a dodge. Pick one.</span></li><li><b>2</b><span><strong>Be fair.</strong> Describe what is hard for you. Leave out blaming and words like hate, dumb or stupid.</span></li><li><b>3</b><span><strong>End with hope.</strong> Say what helps, what you are trying, or one part you do like.</span></li></ol>`}
+ ],
+ play:[
+  {type:'sort',q:`Grumble or growth? Sort each one.`,bins:['Grumble','Growth'],binC:['grape','mint'],hint:`Grumbles blame or complain. Growth explains or tries.`,done:`Sorted! Growth words show a kid who keeps trying.`,
+   cards:[{t:`It is stupid.`,b:0},{t:`I am working on it.`,b:1},{t:`My teacher is mean.`,b:0},{t:`I get stuck when the numbers get big.`,b:1},{t:`Nobody likes it anyway.`,b:0},{t:`I am getting faster.`,b:1}]},
+  {type:'choose',hand:1,q:`Flip this grumble. Which rewrite is honest, fair and hopeful?`,ctx:`Math is the worst. I am just bad at it.`,
+   opts:[{t:`Math is my least favorite because long division takes me a long time. I practice with flash cards, and I am getting faster.`,ok:1,why:`Yes. A real reason, no blaming, and hope at the end.`},{t:`Math is my least favorite because my teacher gives way too many problems.`,why:`That one blames the teacher. Find the one that describes what is hard for the writer.`},{t:`I do not have a least favorite. I love everything!`,why:`That is a dodge. The question deserves an honest answer.`}]},
+  {type:'choose',hand:1,q:`Flip this grumble.`,ctx:`PE is so boring.`,
+   opts:[{t:`PE is not my favorite because I am not a fast runner, but I love the days we play capture the flag.`,ok:1,why:`Right! The real reason, plus the part this writer does enjoy.`},{t:`PE is pointless and nobody likes it.`,why:`Still a grumble, and now it speaks for everybody. Try again.`},{t:`PE is fine, I guess.`,why:`That hides the answer. Which one is honest?`}]},
+  {type:'choose',hand:1,q:`Flip this grumble.`,ctx:`I hate writing. It takes forever.`,
+   opts:[{t:`Writing is hard for me because my hand gets tired before my ideas run out. Saying my sentence out loud first helps me keep going.`,ok:1,why:`Yes. Now we know the real trouble, and what helps.`},{t:`Writing is the worst part of every single day.`,why:`That is a bigger grumble! Look for a reason and some hope.`},{t:`Writing is okay.`,why:`Okay is a sleepy word, and it dodges the question.`}]}
+ ],
+ write:{prompt:`What is your least favorite subject? Why?`,
+  sparks:[`Which subject makes you sigh a little?`,`What exactly is the tricky part?`,`What helps, even a tiny bit?`,`Is there one part of it you do like?`],
+  starter:`My least favorite subject is ___ because ___. Even so, ___.`,
+  checks:['subject','because','fair','hope','sentences']}},
+
+{id:'zoom',title:'Zoom in',blurb:'Turn a blurry list of hobbies into a clear picture.',c:'mint',st:'lens',third:'Write',
+ learn:[
+  {say:`A long list is a blurry photo. Pick two or three favorite things and zoom in until your reader can see them.`,
+   btn:'Zoom in',stages:[
+    {tag:'Blurry',text:`I like art, sports, music, reading, games, and animals.`,note:`Six things, and I cannot picture a single one.`},
+    {tag:'Closer',text:`I like drawing and soccer.`,note:`Two things. Now there is room to zoom.`},
+    {tag:'Crystal clear',text:`I draw comics about my cat, Biscuit, and I have filled three sketchbooks so far. On Saturdays I play goalie for my soccer team, the Comets.`,note:`Now I can see you at your desk and in the goal.`}]},
+  {say:`I carry three zoom tools everywhere I go.`,
+   extra:`<ul class="tools"><li><b>Names</b><span>Biscuit, the Comets, Grandma Jo</span></li><li><b>Numbers</b><span>three sketchbooks, every Saturday, two years</span></li><li><b>Doing words</b><span>draw, bake, play goalie (stronger than "like")</span></li></ul>`},
+  {say:`Not sure what counts as an interest? It does not have to be a class or a team. <b>If you choose to do it when nobody tells you to, it counts.</b>`,
+   extra:`<ul class="ideas"><li>Building forts</li><li>Reading in a tree</li><li>Making up dances</li><li>Collecting rocks</li><li>Baking with Grandma</li><li>Coding little games</li><li>Taking care of a pet</li><li>Inventing board games</li></ul><p class="plain box">You may also hear people ask about your "major interests." That just means the things you care about most.</p>`}
+ ],
+ play:[
+  {type:'choose',hand:1,q:`Which sentence is zoomed in?`,
+   opts:[{t:`I have played the ukulele for two years, and I can play nine songs without looking at my fingers.`,ok:1,why:`Yes! Two years, nine songs. Numbers are zoom tools.`},{t:`I like music.`,why:`Which music? Playing or listening? That one is still blurry.`}]},
+  {type:'choose',hand:1,q:`Which sentence is zoomed in?`,
+   opts:[{t:`I am teaching my dog, Pepper, to weave between my legs. So far she can do three weaves.`,ok:1,why:`Right. A name, a number and a doing word.`},{t:`I do lots of activities and they are all fun.`,why:`Lots of activities is a blur. Look for the one with a name in it.`}]},
+  {type:'tap',q:`Tap the three zoom details in this sentence.`,miss:`That part is fine, but it is not a zoom detail. Look for a name or a number.`,done:`You found all three: a time, a person and a number.`,
+   toks:[{t:'Every Sunday',hit:1},'I','bake','with',{t:'my grandma,',hit:1},'and','our','record','is',{t:'48 lemon cookies',hit:1},'in','one','afternoon.']},
+  {type:'choose',hand:1,q:`Someone asks what you like to do outside of school. Which answer is better?`,
+   opts:[{t:`I love building with bricks, and I once made a castle with a working drawbridge. I also swim on Tuesdays and Thursdays.`,ok:1,why:`Yes. Two interests with real details beat a long list.`},{t:`I like bricks, swimming, piano, chess, drawing, biking, video games, cooking and my hamster.`,why:`Nine things and no pictures. Fewer and deeper is better.`}]},
+  {type:'tap',q:`Tap the three zoom details.`,miss:`Not that one. Hunt for the names.`,done:`All three! Names make a sentence one of a kind.`,
+   toks:['I','swim','on',{t:'the Dolphins team',hit:1},'at','the','pool','on',{t:'Green Street,',hit:1},'and','my','best','stroke','is',{t:'the butterfly.',hit:1}]}
+ ],
+ write:{prompt:`What are your biggest interests outside of schoolwork?`,
+  sparks:[`What would you do with a totally free Saturday?`,`What have you made, built, finished, won or collected?`,`How long have you been doing it? How often?`,`Is there a name you can add, like a pet, a team, a book or a place?`],
+  starter:`Outside of school, I love to ___. I ___. I also ___.`,
+  checks:['zoomed','number','name','doing','sentences']}},
+
+{id:'dream',title:'Dream day',blurb:'Choose anyone to spend a day with, and say why.',c:'grape',st:'balloon',third:'Write',
+ learn:[
+  {say:`Anyone means anyone! Someone in your family. Someone from long ago. An author, a scientist, an athlete or an artist. Even a great-great-grandparent you never got to meet.`,
+   extra:`<p class="plain box">There is no wrong person. Your <strong>why</strong> is what matters, because it shows what you care about.</p>`},
+  {say:`Use the three W's: <b>who</b>, <b>why</b>, and <b>what you would do</b> together.`,
+   btn:'Add more',legend:['Who','Why','What we would do'],stages:[
+    {tag:'Thin',text:`I would spend a day with a famous singer because she is cool.`,note:`Which singer? Why her? What would you do all day?`},
+    {tag:'Who and why',text:`<mark class="a">I would spend a day with my great-grandmother Rosa.</mark> <mark class="b">She crossed the ocean on a ship when she was only eleven, and I have so many questions for her.</mark>`,note:`A real person and a real reason.`},
+    {tag:'Who, why and what',text:`<mark class="a">I would spend a day with my great-grandmother Rosa.</mark> <mark class="b">She crossed the ocean on a ship when she was only eleven, and I have so many questions for her.</mark> <mark class="c">I would ask what she packed in her one suitcase. Then I would ask her to teach me her bread recipe, because nobody ever wrote it down.</mark>`,note:`Now the reader can picture the whole day.`}]},
+  {say:`A tip from a fox who has read a lot of answers: do not pick someone just to sound impressive. <b>Pick the person you truly have questions for.</b>`,
+   extra:`<p class="plain box">Word nerd corner: sometimes this question is written with "whom," as in "Whom would you choose?" It means the same thing here. Fancy, right?</p>`}
+ ],
+ play:[
+  {type:'sort',q:`Who, why, or what? Sort each piece.`,bins:['Who','Why','What we would do'],binC:['sun','pink','mint'],hint:`Who names the person. Why often starts with because. What tells the plan.`,done:`Sorted! Every strong answer has all three.`,
+   cards:[{t:`my cousin Dani, who lives in Brazil`,b:0},{t:`because I only get to see her once a year`,b:1},{t:`We would ride bikes to the beach and eat mango on the sand.`,b:2},{t:`the author of my favorite mystery books`,b:0},{t:`because I want to know how she thinks up her plot twists`,b:1},{t:`I would ask her to read my story and give me one tip.`,b:2}]},
+  {type:'choose',hand:1,q:`Which why tells you more about the writer?`,
+   opts:[{t:`…because he started with a secondhand guitar and practiced every day, and I am learning guitar too.`,ok:1,why:`Yes! It shows what the writer admires and what she is working on.`},{t:`…because he is famous.`,why:`Lots of people are famous. Why this person?`},{t:`…because he is awesome.`,why:`Awesome is a sleepy word. Which why has a real reason in it?`}]},
+  {type:'choose',hand:1,q:`Which answer has all three W's?`,
+   opts:[{t:`I would spend a day with my grandpa because he was a train engineer. I would ask him to show me how the signals work.`,ok:1,why:`Who, why and what. All three planks are there.`},{t:`I would spend a day with a scientist. That would be so cool.`,why:`Which scientist? Why? Doing what? This one is thin.`},{t:`I would go to the beach, eat ice cream, and stay up late.`,why:`That is a great what, but there is no who and no why.`}]}
+ ],
+ write:{prompt:`If you could spend a day with anyone, who would you choose? Why?`,
+  sparks:[`Think of someone in your family tree with a story you want to hear.`,`Think of someone who makes something you love: books, music, art or games.`,`Think of someone from long ago. What would you ask?`,`Think of someone who does a job you might want one day.`,`Think of someone you miss.`,`What about you, twenty years from now?`],
+  starter:`I would spend a day with ___ because ___. I would ask ___, and we would ___.`,
+  checks:['person','because','plan','awake','sentences']}},
+
+{id:'secret',title:'Secret ingredient',blurb:'Answer "Anything else?" with something new.',c:'sun',st:'cupcake',third:'Write',
+ learn:[
+  {say:`When somebody asks "Anything else?", that is a free turn. <b>Never waste a free turn!</b>`,
+   btn:'Try again',stages:[
+    {tag:'Wasted turn',text:`No.`,note:`The reader learns nothing new.`},
+    {tag:'Rerun',text:`I really like science. I said that already, but I really do.`,note:`Still nothing new. This is a rerun.`},
+    {tag:'Secret ingredient',text:`Something you might not guess about me is that I taught myself to juggle from a library book. It took three weeks to keep three beanbags in the air, and now I am working on four.`,note:`A brand-new side of this writer, with numbers and everything.`}]},
+  {say:`Need a secret ingredient? Peek in my sprinkle jar.`,
+   extra:`<ul class="ideas"><li>Something you taught yourself</li><li>Something you are proud of</li><li>A way you help at home or in your neighborhood</li><li>A goal you are chasing</li><li>Something special about your family or the places you have lived</li><li>Something hard that you got through</li><li>A funny fact almost nobody knows</li></ul>`},
+  {say:`Before you choose, look back at what you have already said about yourself. Your secret ingredient should be something those answers left out.`,
+   extra:`<p class="plain box">Keep it true, and keep it yours. A small real thing beats a big made-up thing every time.</p>`}
+ ],
+ play:[
+  {type:'sort',q:`New ingredient or rerun?`,ctx:`Nora already wrote that she is curious, loves science, and plays the violin.`,bins:['Rerun','New ingredient'],binC:['grape','sun'],hint:`Check Nora's note. Did she already say this?`,done:`Sorted! New ingredients show a side the reader has not met yet.`,
+   cards:[{t:`I really like science a lot.`,b:0},{t:`I walk my neighbor's dog every morning before school.`,b:1},{t:`I play an instrument.`,b:0},{t:`I am learning sign language so I can talk with my cousin.`,b:1},{t:`I am a curious person.`,b:0},{t:`Last summer I grew a pumpkin that weighed 22 pounds.`,b:1}]},
+  {type:'choose',hand:1,q:`"Is there anything else we should know about you?" Which answer uses the free turn?`,
+   opts:[{t:`Yes! I have moved three times, so I have gotten good at making new friends quickly.`,ok:1,why:`Yes. Something new, something true, and a number too.`},{t:`No.`,why:`That wastes the turn. Find the answer that adds something.`},{t:`Not really. I think I said everything.`,why:`There is always one more thing worth sharing. Try again.`}]}
+ ],
+ write:{prompt:`Is there anything else people should know about you?`,
+  sparks:[`What is something you taught yourself?`,`What are you proud of that most people do not know?`,`How do you help at home or in your neighborhood?`,`What goal are you chasing right now?`,`What is special about your family or the places you have lived?`,`What is a funny fact about you?`],
+  starter:`Something you might not guess about me is ___.`,
+  checks:['turn','fresh','detail','sentences']}},
+
+{id:'polish',title:'Polish station',blurb:'Hunt for mistakes, then write it out by hand.',c:'sky',st:'pencil',third:'By hand',
+ learn:[
+  {say:`Great ideas deserve a good polish. I check four things, and I remember them with the word <b>CUPS</b>.`,
+   extra:`<ul class="cups"><li><b>C</b><span><strong>Capitals.</strong> The start of every sentence, every name, and the word I.</span></li><li><b>U</b><span><strong>Understanding.</strong> Does every sentence make sense?</span></li><li><b>P</b><span><strong>Punctuation.</strong> Every sentence ends with a period, a question mark or an exclamation point.</span></li><li><b>S</b><span><strong>Spelling.</strong> Check the tricky words twice.</span></li></ul>`},
+  {say:`My best trick: <b>read it out loud, slowly,</b> with a finger under each word. Your ears catch what your eyes skip.`,
+   btn:'Read it out loud',stages:[
+    {tag:'Looks fine?',text:`I love to to bake cookies with my grandma.`,note:`Read it out loud. Did you hear the hiccup?`},
+    {tag:'Fixed',text:`I love to bake cookies with my grandma.`,note:`Your eyes skipped the extra "to." Your ears caught it.`}]},
+  {say:`These words trick almost everybody. Learn them once and you are set.`,
+   extra:`<ul class="ideas"><li>because</li><li>favorite</li><li>friend</li><li>really</li><li>different</li><li>definitely</li><li>a lot (two words!)</li><li>beautiful</li><li>practice</li><li>science</li><li>interesting</li><li>especially</li></ul>`}
+ ],
+ play:[
+  {type:'tap',q:`Mistake hunt! Tap the five mistakes.`,miss:`That one is fine. Keep hunting.`,done:`All five! Capitals, spelling and an end mark.`,
+   toks:[{t:'my',hit:1,fix:'My'},{t:'favrite',hit:1,fix:'favorite'},'subject','is','science',{t:'becuase',hit:1,fix:'because'},'we','do',{t:'alot',hit:1,fix:'a lot'},'of','experiments',{hit:1,slot:1,fix:'.'}]},
+  {type:'tap',q:`Tap the four mistakes.`,miss:`That one is fine. Check the capitals.`,done:`Got them! The word I, a name, and a new sentence all need capitals.`,
+   toks:['Last','summer',{t:'i',hit:1,fix:'I'},'went','camping','with','my',{t:'freind',hit:1,fix:'friend'},{t:'maya.',hit:1,fix:'Maya.'},{t:'we',hit:1,fix:'We'},'saw','three','owls.']},
+  {type:'tap',q:`Tap the three mistakes.`,miss:`That one is fine. Read it out loud and listen.`,done:`All three! "There are" is spelled t-h-e-r-e.`,
+   toks:['I','would',{t:'definately',hit:1,fix:'definitely'},'choose','my','grandpa.',{t:'Their',hit:1,fix:'There'},'are','so','many','questions','I','want','to','ask','him',{hit:1,slot:1,fix:'.'}]},
+  {type:'choose',wide:1,q:`Which one is spelled right?`,opts:[{t:'because',ok:1,why:`Yes: b-e-c-a-u-s-e.`},{t:'becuase',why:`The a and u are flipped. Look again.`},{t:'becouse',why:`So close. There is an a in there.`}]},
+  {type:'choose',wide:1,q:`Which one is spelled right?`,opts:[{t:'favorite',ok:1,why:`Yes: fa-vor-ite.`},{t:'favrite',why:`A letter is missing in the middle.`},{t:'favorit',why:`It needs one more letter at the end.`}]},
+  {type:'choose',wide:1,q:`Which one is spelled right?`,opts:[{t:'definitely',ok:1,why:`Yes! The word "finite" is hiding inside: de-finite-ly.`},{t:'definately',why:`This is the trap almost everyone falls into. Look for "finite" inside.`},{t:'definitly',why:`One letter short. Look for "finite" inside.`}]}
+ ]},
+
+{id:'book',title:'My notebook',blurb:'All six answers together, ready to read out loud.',c:'pink',st:'crown'}
+];
+MISSIONS.forEach((m,i)=>m.n=i+1);
+const byId=Object.fromEntries(MISSIONS.map(m=>[m.id,m]));
+const LEAVES=[['words','Four words that describe me'],['because','My favorite subject, and why'],['flip','My least favorite subject, and why'],['zoom','What I love doing outside of schoolwork'],['dream','Who I would spend a day with, and why'],['secret','One more thing about me']];
+const HAND_TICKS=[`My pencil is sharp, or my pen does not smudge.`,`I planned my space, so no words got squished at the end of a line.`,`My letters sit on the line.`,`There is a finger space between my words.`,`Tall letters are tall, and small letters are small.`,`I read it out loud when I finished and fixed anything that sounded off.`];
+const BOOK_TICKS=[`I read every answer out loud.`,`Every answer sounds like me.`,`My six answers show different sides of me.`,`I copied my answers by hand in my neatest writing.`];
+const LOOKS=[['bow','Bow',5],['glasses','Glasses',14],['flowers','Flower crown',26],['hat','Party hat',40],['crown','Golden crown',56]];
+
+/* ---------- writing checks ---------- */
+const SLEEPY=[[/\bnice\b/i,'nice'],[/\bgood\b(?!\s+at\b)/i,'good'],[/\bcool\b/i,'cool'],[/\bfun\b/i,'fun'],[/\bstuff\b/i,'stuff'],[/\bawesome\b/i,'awesome'],[/\bgreat\b(?![- ]?(grand|aunt|uncle))/i,'great'],[/\bamazing\b/i,'amazing'],[/\bokay\b|\bok\b/i,'okay'],[/\balot\b/i,'alot']];
+const GRUMBLE=[[/\bhates?\b/i,'hate'],[/\bboring\b/i,'boring'],[/\bstupid\b/i,'stupid'],[/\bdumb\b/i,'dumb'],[/\bworst\b/i,'worst'],[/\bpointless\b/i,'pointless'],[/\buseless\b/i,'useless'],[/\bsucks?\b/i,'sucks'],[/\bannoying\b/i,'annoying'],[/\bterrible\b/i,'terrible'],[/\bawful\b/i,'awful'],[/\bhorrible\b/i,'horrible'],[/\bmean\b/i,'mean'],[/\bbad at\b/i,'bad at'],[/\blame\b/i,'lame']];
+const RX={
+ subject:/\b(math|mathematics|science|reading|writing|art|music|p\.?e\.?|gym|physical education|social studies|history|spanish|french|chinese|mandarin|german|latin|language arts|ela|english|spelling|geography|stem|coding|computers?|technology|library|band|orchestra|chorus|choir|drama|theater|literature|engineering|health|grammar|vocabulary|biology|chemistry|robotics|handwriting|recess|lunch)\b/i,
+ because:/\b(because|since|so that|the reason|that is why|that's why|which is why)\b/i,
+ example:/\b(for example|for instance|like when|such as|last (week|month|year|time|summer|fall|winter|spring|semester)|once|one time|one day|this (year|week|month)|recently|yesterday|right now|when (we|i|my|our)|we (made|built|did|read|learned|wrote|painted|played|sang|grew|measured|tested|studied|raced|acted|planted|mixed|drew)|i (made|built|wrote|painted|read|solved|learned|drew|sang|played|tested|grew|finished|figured)|in (third|fourth|fifth|3rd|4th|5th) grade|my (project|experiment|story|report|painting|poster|model|poem|drawing))\b/i,
+ hope:/\b(but|even so|even though|although|though|still|however|working on|work on|practic\w*|getting better|get better|improv\w*|try|trying|tried|i (do )?like|i enjoy|helps?|helping|learning to|getting faster|i hope|my goal|yet|keep going|keep trying|asking for help|ask for help|proud|easier)\b/i,
+ number:/\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|hundred|thousand|once|twice|every|each|daily|weekly|weekends?|(mon|tues|wednes|thurs|fri|satur|sun)days?|years?|months?|weeks?|hours?|minutes?|first|second|third|half|dozen)\b/i,
+ doing:/\b(play|draw|build|built|read|writ|wrote|bak|cook|swim|swam|danc|sing|sang|rid|rode|climb|paint|mak|made|cod|sew|knit|practic|collect|run|ran|skat|garden|train|teach|taught|design|craft|explor|hik|sketch|invent|creat|perform|compet|rac|jump|kick|throw|catch|grow|grew|plant|film|record|compos|program|solv|fold|carv|sculpt|photograph|ski|surf|fish|camp|volunteer|help|walk|tak|took|learn|study|studi|act|tumbl|flip|bik|sail|row|shoot|dribbl|scor|stitch|bead|braid|journal|edit|animat|mix|experiment|fill)\w*/i,
+ family:/\b(my|our) (mom|mother|mama|dad|father|papa|grandma|grandmother|grandpa|grandfather|nana|granny|abuela|abuelo|great[- ]?\w+|aunt|auntie|uncle|cousin|sister|brother|friend|best friend|teacher|coach|neighbor|dog|cat)\b|\b(future (me|self)|myself|the (author|inventor|scientist|astronaut|artist|illustrator|singer|writer|creator|founder|pilot|explorer|chef|person|woman|man|girl) (of|who|that))\b/i,
+ plan:/\b(ask|together|teach|show|learn how|visit|go to|play|bake|cook|build|draw|explore|listen|watch|ride|walk|talk about|find out|tell (me|her|him|them))\w*/i
+};
+const words=t=>t.trim()?t.trim().split(/\s+/).filter(w=>/[A-Za-z0-9]/.test(w)):[];
+const sentenceCount=t=>t.trim().split(/[.!?]+["'”’)]*(?:\s+|$)/).filter(x=>x.trim().split(/\s+/).length>=2).length;
+function hasName(t){
+  const tk=t.trim().split(/\s+/);
+  for(let k=1;k<tk.length;k++){
+    if(/[.!?]["'”’)]*$/.test(tk[k-1]))continue;
+    const w=tk[k].replace(/^["'“‘(]+/,'');
+    if(/^I(['’](m|ve|d|ll))?[.,!?;:]*$/.test(w))continue;
+    if(/^[A-Z][a-z]/.test(w))return true;
+  }
+  return false;
+}
+function found(list,t){return list.filter(([rx])=>rx.test(t)).map(x=>x[1])}
+function sentenceCheck(t,min,max){
+  const s=t.trim(),n=sentenceCount(s);
+  if(!/^["'“‘(]?[A-Z0-9]/.test(s))return{ok:false,tip:`Start your first sentence with a capital letter.`};
+  if(/(^|[\s"“(])i(?=$|[\s'’.,!?;:])/.test(s))return{ok:false,tip:`The word I is always a capital letter, even inside I'm and I've.`};
+  if(/[.!?]\s+[a-z]/.test(s))return{ok:false,tip:`Every new sentence starts with a capital letter. One of yours is hiding in lowercase.`};
+  if(!/[.!?]["'”’)]*$/.test(s))return{ok:false,tip:`End your last sentence with a period.`};
+  if(n<min)return{ok:false,tip:`Aim for ${min} to ${max} sentences. You have ${n} so far.`};
+  if(n>max)return{ok:false,tip:`You have ${n} sentences. Keep your best ${max} so it will fit on a few lines.`};
+  return{ok:true};
+}
+function overlap(t,selfId){
+  const STOP=new Set('about because would could should there their really favorite subject something people which every other where these those think since after before always never myself might guess things thing school schoolwork still though would'.split(' '));
+  const sig=x=>(x.toLowerCase().match(/[a-z]{5,}/g)||[]).filter(w=>!STOP.has(w));
+  const mine=[...new Set(sig(t))];if(mine.length<3)return 0;
+  const others=new Set();
+  LEAVES.forEach(([id])=>{if(id!==selfId&&ms(id).text)sig(ms(id).text).forEach(w=>others.add(w))});
+  return mine.filter(w=>others.has(w)).length/mine.length;
+}
+const CHECK={
+ subject:{label:`Names the subject right away`,run:t=>{const first=words(t).slice(0,14).join(' ');return RX.subject.test(first)?{ok:true}:{ok:false,tip:RX.subject.test(t)?`Move the subject up into your very first sentence.`:`Say which subject in your first sentence. Borrow words from the question to get started.`}}},
+ because:{label:`Has a because`,run:t=>RX.because.test(t)?{ok:true}:{ok:false,tip:`Your bridge stops halfway. Add a because and tell the reason.`}},
+ example:{label:`Gives a real example`,run:t=>RX.example.test(t)&&words(t).length>=16?{ok:true}:{ok:false,tip:`Add a tiny story. Try starting a sentence with "Last month…" or "One time…"`}},
+ awake:{label:`Uses wide-awake words`,run:t=>{const f=found(SLEEPY,t);return f.length?{ok:false,tip:`Sleepy word spotted: ${f.join(', ')}. Trade it for a word that tells more.`}:{ok:true}}},
+ fair:{label:`Stays fair, no grumbling`,run:t=>{const f=found(GRUMBLE,t);return f.length?{ok:false,tip:`Grumble word spotted: ${f.join(', ')}. What is the real reason hiding behind it?`}:{ok:true}}},
+ hope:{label:`Ends with hope`,run:t=>RX.hope.test(t)?{ok:true}:{ok:false,tip:`Finish with hope. What helps? What are you trying? Is there a part you do like?`}},
+ zoomed:{label:`Picks a few things and zooms in`,run:t=>{const listy=t.split(/[.!?]/).some(s=>(s.match(/,/g)||[]).length>=4);if(listy)return{ok:false,tip:`That looks like a long list. Pick your top two or three and tell more about each.`};return words(t).length>=22?{ok:true}:{ok:false,tip:`Zoom in closer. What exactly do you do? How often? Who is with you?`}}},
+ number:{label:`Has a number or a time`,run:t=>RX.number.test(t)?{ok:true}:{ok:false,tip:`Add a number. How many? How long? How often?`}},
+ name:{label:`Has a name in it`,run:t=>hasName(t)?{ok:true}:{ok:false,tip:`Add a name: a pet, a team, a book, a place or a person. Names start with a capital letter.`}},
+ doing:{label:`Shows what you do`,run:t=>RX.doing.test(t)?{ok:true}:{ok:false,tip:`Swap "like" for a doing word. Do you draw, build, bake, swim, read?`}},
+ person:{label:`Names the person`,run:t=>hasName(t)||RX.family.test(t)?{ok:true}:{ok:false,tip:`Tell exactly who. Use a name, or say something like "my grandpa."`}},
+ plan:{label:`Says what you would do or ask`,run:t=>RX.plan.test(t)||(t.match(/\bwould\b|['’]d\b/gi)||[]).length>=2?{ok:true}:{ok:false,tip:`Picture the day. What would you ask? Where would you go together?`}},
+ turn:{label:`Uses the free turn`,run:t=>!/^\s*(no|nope|nah|nothing|not really|idk|i don'?t know)\b/i.test(t)&&words(t).length>=12?{ok:true}:{ok:false,tip:`Do not waste your free turn! Share one more true thing about you.`}},
+ fresh:{label:`Adds something new`,run:t=>overlap(t,'secret')<.6?{ok:true}:{ok:false,tip:`A lot of this is already in your other answers. What did they leave out?`}},
+ detail:{label:`Has a name or a number`,run:t=>hasName(t)||RX.number.test(t)?{ok:true}:{ok:false,tip:`Add one zoom detail: a name, a number or a time.`}},
+ sentences:{label:`Two to four full sentences`,run:t=>sentenceCheck(t,2,4)}
+};
+function runChecks(m){
+  if(m.id==='words')return wordChecks();
+  const t=ms(m.id).text||'';
+  return m.write.checks.map(k=>{const c=CHECK[k];if(words(t).length<3)return{label:c.label,ok:false,tip:null};return Object.assign({label:c.label},c.run(t))});
+}
+function wordChecks(){
+  const W=S.words,n=W.length;
+  const sleepy=W.find(x=>SLEEPY_WORDS.includes(x.w.toLowerCase()));
+  const sides=new Set(W.map(x=>x.side==='own'?'own:'+x.w:x.side)).size;
+  const noProof=W.find(x=>words(S.proofs[x.w]||'').length<3);
+  return[
+   {label:`Four words chosen`,ok:n===4,must:true,tip:n?`Pick ${4-n} more. Tap a word in the bank, or add your own.`:`Tap a word in the bank to pick it. You need four.`},
+   {label:`All wide-awake words`,ok:n>0&&!sleepy,tip:sleepy?`"${sleepy.w}" is a sleepy word. Trade it for one that tells more.`:null},
+   {label:`At least three different sides`,ok:n===4&&sides>=3,tip:n===4?`Your words are bunched on one side. Trade one for a word from a different side.`:null},
+   {label:`A proof for every word`,ok:n===4&&!noProof,tip:noProof?`Add a proof for "${noProof.w}." What did you do that shows it?`:null}
+  ];
+}
+
+/* ---------- sound, toast, confetti ---------- */
+let ac;
+function tone(seq){if(!S.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();let t=ac.currentTime+.01;
+  seq.forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.11,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.03);t+=d*.78})}catch(e){}}
+const sfx={ok:()=>tone([[660,.11],[880,.2]]),no:()=>tone([[233,.17]]),tap:()=>tone([[540,.06]]),win:()=>tone([[523,.12],[659,.12],[784,.12],[1047,.34]])};
+let toastT;function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),3200)}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cv=$('#confetti'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#FF5FA2','#FFCB3D','#2FD1B2','#52B4FA','#A187FF','#FF9547'];
+  const P=Array.from({length:120},()=>({x:innerWidth/2+(Math.random()-.5)*160,y:innerHeight*.42,vx:(Math.random()-.5)*15,vy:-Math.random()*15-4,s:Math.random()*8+5,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[Math.random()*6|0]}));
+  let f=0;(function step(){x.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.42;p.vx*=.99;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);x.restore()});if(++f<130)requestAnimationFrame(step);else x.clearRect(0,0,cv.width,cv.height)})();
+}
+
+/* ---------- stars and stickers ---------- */
+const totalStars=()=>MISSIONS.reduce((n,m)=>{const d=S.m[m.id]||{};return n+(d.stars||0)+(d.saved?3:0)+(d.shiny?2:0)},0);
+const earned=()=>MISSIONS.filter(m=>(S.m[m.id]||{}).saved).length;
+const nextMission=()=>MISSIONS.find(m=>!(S.m[m.id]||{}).saved);
+function refreshTop(){$('#starN').textContent=totalStars();const b=$('#soundBtn');b.textContent=S.sound?'Sound on':'Sound off';b.setAttribute('aria-pressed',S.sound)}
+
+/* ---------- views ---------- */
+let V={name:'home'},G=null,sparkI=-1,askReset=false,editName=false;
+const cur=()=>byId[V.id];
+const app=$('#app');
+function render(keepScroll){
+  app.innerHTML=V.name==='home'?homeView():missionView();
+  refreshTop();
+  if(V.name==='m'&&V.step==='write'){if(V.id==='words')refreshWords();else if(cur().write)refreshWrite()}
+  if(!keepScroll){try{window.scrollTo(0,0)}catch(e){}}
+}
+function homeView(){
+  const got=earned(),nx=nextMission(),first=!S.name&&got===0;
+  const hi=S.name&&!editName?`Hi, ${esc(S.name)}!`:`Hi, I'm Maple!`;
+  const line=got===0?`I am a fox who collects words. Stick with me and you will get really good at writing about the most interesting subject there is: <b>you</b>.`
+    :got===MISSIONS.length?`You filled the whole sticker book! Your words sound like you, and that is the best kind of writing there is.`
+    :`You have ${got} of ${MISSIONS.length} stickers. Every one of them means your writing got a little more like you.`;
+  const nameRow=(!S.name||editName)?`<div class="namerow"><label for="nameIn">What should I call you?</label><input id="nameIn" maxlength="16" autocomplete="off" placeholder="Your first name" value="${esc(S.name)}"><button class="btn alt" type="button" data-act="saveName">That's me</button></div>`:'';
+  return `<section class="hero">${maple(got===MISSIONS.length?'yay':'hi')}
+   <div class="bubble"><h1>${hi}</h1><p>${line}</p>${first?`<p>Finish a mission to earn its sticker. Make every check glow and your sticker turns shiny.</p>`:''}
+   ${nameRow}
+   <div class="go">${nx?`<button class="btn" type="button" style="--c:var(--${nx.c})" data-act="open" data-id="${nx.id}">${got||ms(nx.id).learned?'Keep going':'Start'} with ${esc(nx.title)}</button>`:`<button class="btn" type="button" data-act="open" data-id="book">Read my notebook</button>`}
+   ${S.name&&!editName?`<button class="linkish" type="button" data-act="editName">Change my name</button>`:''}</div></div></section>
+  <section aria-labelledby="albumH"><div class="sec-h"><h2 id="albumH">Your sticker book</h2><p>${got} of ${MISSIONS.length} stickers collected</p></div>
+  <ol class="album">${MISSIONS.map(m=>{const d=S.m[m.id]||{};const started=d.learned||d.stars||d.text;
+    const chip=d.shiny?`<span class="chip done">Shiny sticker</span>`:d.saved?`<span class="chip done">Sticker earned</span>`:started?`<span class="chip go">Keep going</span>`:`<span class="chip">Start</span>`;
+    return `<li><button class="slot" type="button" style="--c:var(--${m.c})" data-act="open" data-id="${m.id}"><span class="slot-n">${m.n}</span><span class="sticker ${d.saved?'':'ghost'} ${d.shiny?'shiny':''}">${sticker(m.st)}</span><span class="slot-t">${m.title}</span><span class="slot-b">${m.blurb}</span>${chip}</button></li>`}).join('')}</ol></section>
+  <section class="closet" aria-labelledby="closetH">${maple('hi')}<div><h2 id="closetH">Maple's closet</h2><p>Earn stars in the games and the writing to unlock new looks. You have ${totalStars()}.</p></div>
+   <div class="looks">${LOOKS.map(([k,name,need])=>{const open=totalStars()>=need,on=S.wear===k;return `<button type="button" class="look ${on?'on':''} ${open?'':'locked'}" data-act="wear" data-k="${k}" aria-pressed="${on}">${name}<small>${on?'Wearing it':open?'Tap to wear':`Unlocks at ${need} stars`}</small></button>`}).join('')}</div></section>
+  <footer class="grown"><span>For grown-ups: everything typed here is saved only in this browser, on this device. Nothing is sent anywhere.</span>
+   ${askReset?`<span>Erase every answer, star and sticker?</span><button class="mini" type="button" data-act="resetYes">Yes, erase it all</button><button class="mini" type="button" data-act="resetNo">Keep everything</button>`:`<button class="linkish" type="button" data-act="resetAsk">Start fresh</button>`}</footer>`;
+}
+function missionView(){
+  const m=cur(),d=ms(m.id);
+  const steps=m.id==='book'?'':`<div class="steps" style="--c:var(--${m.c})">${[['learn','Learn',d.learned],['play','Play',d.played],['write',m.third,d.saved]].map(([k,l,done])=>`<button type="button" class="step ${V.step===k?'on':''}" data-act="step" data-step="${k}" ${V.step===k?'aria-current="step"':''}>${l}${done?'<i aria-label="done">✓</i>':''}</button>`).join('')}</div>`;
+  const body=m.id==='book'?bookView():V.step==='learn'?learnView(m):V.step==='play'?playView(m):m.id==='words'?wordsView(m):m.id==='polish'?handView(m):writeView(m);
+  return `<button class="back" type="button" data-act="home">${BACK}Sticker book</button>
+  <header class="mhead"><span class="sticker ${d.saved?'':'ghost'} ${d.shiny?'shiny':''}" style="--s:78px">${sticker(m.st)}</span><div class="mhead-t"><p class="mnum">Mission ${m.n} of ${MISSIONS.length}</p><h1>${m.title}</h1></div>${steps}</header>
+  <div class="page" style="--c:var(--${m.c})">${body}</div>`;
+}
+function learnView(m){
+  const c=m.learn[V.li],last=V.li===m.learn.length-1;
+  let demo='';
+  if(c.stages){const st=c.stages[V.si],end=V.si===c.stages.length-1;
+    demo=`<div class="demo lines hand"><span class="tag" style="--c:${end?'var(--mint)':V.si?'var(--sun)':'#E4E0F2'}">${st.tag}</span>${st.text}</div><p class="note" aria-live="polite">${st.note}</p>
+    <div class="stage-row"><button class="btn ${end?'alt':''}" type="button" data-act="stage">${end?'Show me again':c.btn}</button>${end&&c.legend?`<span class="legend">${c.legend.map((l,i)=>`<span class="${'abc'[i]}">${l}</span>`).join('')}</span>`:''}</div>`}
+  const ready=!c.stages||V.si===c.stages.length-1;
+  return `<div class="say">${maple('hi')}<div class="bubble">${c.say}</div></div>${demo}${c.extra||''}
+  <div class="pager"><button class="btn alt" type="button" data-act="lprev" ${V.li?'':'disabled'}>Back</button><span class="dots" aria-label="Page ${V.li+1} of ${m.learn.length}">${m.learn.map((_,i)=>`<i class="${i<=V.li?'on':''}"></i>`).join('')}</span><button class="btn ${ready?'':'alt'}" type="button" data-act="lnext">${last?'Play the game':'Next'}</button></div>`;
+}
+
+/* ---------- games ---------- */
+function startPlay(){const m=cur();G={mid:m.id,i:0,got:[],done:false};initRound()}
+function initRound(){const r=cur().play[G.i];G.miss=0;G.over=false;G.fb=null;G.wig=null;
+  if(r.type==='choose'){G.ord=shuffle(r.opts.map((_,k)=>k));G.dead=[]}
+  if(r.type==='order'){do{G.pool=shuffle(r.planks.map((_,k)=>k))}while(G.pool.every((k,i)=>k===i));G.slots=r.planks.map(()=>null);G.bad=false}
+  if(r.type==='sort'){G.queue=shuffle(r.cards.map((_,k)=>k));G.piles=r.bins.map(()=>[])}
+  if(r.type==='tap'){G.hits=[]}
+}
+function playView(m){
+  if(!G||G.mid!==m.id)startPlay();
+  const n=m.play.length;
+  if(G.done){const s=G.got.filter(Boolean).length;
+    return `<div class="summary">${maple('yay')}<h2>${s===n?'A perfect game!':s>=n-2?'Great game!':'Game finished!'}</h2><div class="bigstars" aria-label="${s} of ${n} stars">${G.got.map(g=>STAR(g)).join('')}</div><p>You earned ${s} of ${n} stars. ${s===n?'':'Get a round right on the first try to earn its star.'}</p><div class="row"><button class="btn alt" type="button" data-act="again">Play again</button><button class="btn" type="button" data-act="toWrite">${m.id==='polish'?'Now write by hand':'Now you write'}</button></div></div>`}
+  const r=m.play[G.i];let body='';
+  if(r.type==='choose'){
+    body=`${r.ctx?`<p class="ctx hand">${r.ctx}</p>`:''}<div class="opts ${r.hand?'hand':''} ${r.wide?'wide':''}">${G.ord.map(k=>{const o=r.opts[k],dead=G.dead.includes(k);return `<button type="button" class="opt ${G.over&&o.ok?'right':dead?'dead':''}" data-act="pick" data-i="${k}" ${G.over||dead?'disabled':''}>${o.t}</button>`}).join('')}</div>`;
+  }else if(r.type==='order'){
+    body=`<ol class="slots3">${G.slots.map((k,j)=>`<li><span class="lab">${r.labels[j]}</span>${k==null?`<span class="plank empty">Tap a sentence below</span>`:`<button type="button" class="plank ${G.over?'ok':G.bad?'bad':''}" data-act="unslot" data-j="${j}" ${G.over?'disabled':''}>${r.planks[k]}</button>`}</li>`).join('')}</ol>
+    <div class="pool">${G.pool.filter(k=>!G.slots.includes(k)).map(k=>`<button type="button" class="plank" data-act="plank" data-k="${k}">${r.planks[k]}</button>`).join('')}</div>`;
+  }else if(r.type==='sort'){
+    const k=G.queue[0];
+    body=`${r.ctx?`<p class="ctx hand">${r.ctx}</p>`:''}${k!=null?`<div class="sortcard hand ${G.wig?'wig':''}">${r.cards[k].t}</div>`:''}
+    <div class="bins">${r.bins.map((b,j)=>`<button type="button" class="bin" style="--c:var(--${r.binC[j]})" data-act="bin" data-b="${j}" ${G.over?'disabled':''}><b>${b}</b><span class="pile">${G.piles[j].map(q=>`<i>${r.cards[q].t}</i>`).join('')}</span></button>`).join('')}</div>
+    ${G.over?'':`<p class="left">${G.queue.length} left to sort</p>`}`;
+  }else{
+    const total=r.toks.filter(t=>t.hit).length;
+    body=`<p class="hunt lines hand">${r.toks.map((t,i)=>{
+      if(typeof t==='string')return `<button type="button" class="tok ${G.wig===i?'wig':''}" data-act="tok" data-i="${i}">${t}</button>`;
+      if(G.hits.includes(i))return `<span class="tok found">${t.fix?`${t.t?`<s>${t.t}</s>`:''}<b>${t.fix}</b>`:`<b>${t.t}</b>`}</span>`;
+      return t.slot?`<button type="button" class="tok slot" data-act="tok" data-i="${i}" aria-label="empty space at the end"></button>`:`<button type="button" class="tok" data-act="tok" data-i="${i}">${t.t}</button>`}).join(' ')}</p>
+    <p class="left">Found ${G.hits.length} of ${total}</p>`;
+  }
+  return `<div class="pbar"><span>Round ${G.i+1} of ${n}</span><span class="pips">${m.play.map((_,i)=>i<G.got.length?STAR(G.got[i]):'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="'+(i===G.i?5:3)+'" fill="'+(i===G.i?INK:'#C9BFEF')+'"/></svg>').join('')}</span></div>
+  <h2 class="q">${r.q}</h2>${body}<p class="fb ${G.fb?G.fb[0]:''}" aria-live="polite">${G.fb?G.fb[1]:''}</p>${G.over?`<button class="btn" type="button" data-act="rnext">${G.i<n-1?'Next round':'See my stars'}</button>`:''}`;
+}
+function roundWon(text,slack){G.over=true;G.got[G.i]=G.miss<=(slack||0);G.fb=['good',text+(G.got[G.i]?' You earned a star.':'')];sfx.ok()}
+function redraw(){render(true);if(V.step==='play'&&G&&G.over){const b=$('[data-act="rnext"]');if(b)try{b.focus({preventScroll:true})}catch(e){}}}
+
+/* ---------- writing ---------- */
+function writeView(m){
+  const w=m.write,d=ms(m.id);
+  return `<div class="write"><div><p class="asks">Someone wants to get to know you. They ask:</p><h2 class="prompt">${w.prompt}</h2>
+   <div class="helpers"><button class="mini" type="button" data-act="spark">Give me an idea</button><button class="mini" type="button" data-act="starter" aria-expanded="false">Show a starter</button></div>
+   <p class="sticky" id="sparkBox" hidden></p>
+   <p class="starter" id="starterBox" hidden>${w.starter}<small>A starter is like training wheels. Fill the blanks in your head, then write it your own way.</small></p>
+   <label class="sr" for="ta">Your answer</label>
+   <textarea id="ta" class="lines" rows="6" placeholder="Write your answer here. Your words save by themselves.">${esc(d.text||'')}</textarea>
+   <p class="count" id="count"></p></div>
+   ${sideBox()}</div>`;
+}
+function sideBox(){return `<aside class="w-side" aria-label="Glow check"><h3>Glow check</h3><ul class="glow" id="glow"></ul><div class="coach">${maple('hi')}<p class="bubble" id="coach" aria-live="polite"></p></div><button class="btn big" type="button" data-act="finish" id="finish">Stick it in my book</button><p class="need" id="need"></p></aside>`}
+function paintChecks(m,list,idle,allTip){
+  const lit=list.filter(c=>c.ok).length,need=list.length-1,d=ms(m.id);
+  const must=list.every(c=>!c.must||c.ok);
+  $('#glow').innerHTML=list.map(c=>`<li class="${c.ok?'on':''}">${BULB(c.ok)}<span>${c.label}</span></li>`).join('');
+  const firstOff=list.find(c=>!c.ok&&c.tip);
+  $('#coach').textContent=idle?idle:lit===list.length?allTip:firstOff?firstOff.tip:`Keep going. You are getting there.`;
+  const ok=lit>=need&&must&&!idle,btn=$('#finish');
+  btn.disabled=!ok;
+  btn.textContent=d.saved?(lit===list.length&&!d.shiny?'Make my sticker shiny':'Save my changes'):'Stick it in my book';
+  $('#need').textContent=ok?(lit===list.length?`Every check is glowing. This one will be shiny!`:`You can stick it now, or light the last check for a shiny sticker.`):`Light up ${Math.max(1,need-lit)} more to earn your sticker.`;
+  return{lit,all:lit===list.length,ok};
+}
+function refreshWrite(){
+  const m=cur(),t=ms(m.id).text||'',n=words(t).length;
+  $('#count').textContent=n===0?`About 20 to 60 words is just right.`:n<20?`${n} words so far. About 20 to 60 is just right.`:n<=60?`${n} words. Just right.`:`${n} words. That is a lot to fit on a few lines. Can you trim it?`;
+  return paintChecks(m,runChecks(m),n<3?`Start with the answer. You can borrow words from the question.`:null,`Every check is glowing! Read it out loud once, then stick it in your book.`);
+}
+function wordsView(){
+  return `<div class="write"><div><p class="asks">Someone wants to get to know you. They ask:</p><h2 class="prompt">Which four describing words fit you best?</h2>
+   <p class="aside">Describing words are also called adjectives. Pick four, then prove each one. The proofs are just for you. They help you choose words that are really true.</p>
+   <div class="tray" id="tray"></div>
+   <div class="bank" id="bank"></div>
+   <div class="own"><label class="sr" for="ownIn">Add your own word</label><input id="ownIn" maxlength="18" autocomplete="off" autocapitalize="off" placeholder="Or type your own word"><button class="mini" type="button" data-act="addOwn">Add my word</button></div></div>
+   ${sideBox()}</div>`;
+}
+function refreshWords(full=true){
+  if(full){
+    $('#tray').innerHTML=[0,1,2,3].map(i=>{const x=S.words[i];return x?`<div class="pickslot full"><span class="w">${esc(x.w)}<button type="button" class="x" data-act="unword" data-i="${i}" aria-label="Put ${esc(x.w)} back">✕</button></span><label class="sr" for="pf${i}">Proof for ${esc(x.w)}</label><textarea id="pf${i}" data-proof="${i}" rows="2" maxlength="140" placeholder="I am ${esc(x.w)} because I…">${esc(S.proofs[x.w]||'')}</textarea></div>`:`<div class="pickslot"><em>Word ${i+1}</em></div>`}).join('');
+    $('#bank').innerHTML=Object.entries(BANK).map(([side,list])=>`<h3>${SIDES[side][0]}<small>${SIDES[side][1]}</small></h3><div class="wordchips">${list.map(w=>`<button type="button" class="wchip" style="--k:${SIDES[side][2]}" data-act="word" data-w="${w}" data-side="${side}" aria-pressed="${S.words.some(x=>x.w===w)}">${w}</button>`).join('')}</div>`).join('');
+  }
+  const m=byId.words;ms('words').text=S.words.map(x=>x.w).join(', ');
+  return paintChecks(m,wordChecks(),S.words.length?null:`Tap a word in the bank to pick it. Choose words that are true about you, not words that just sound fancy.`,`Four true words from different sides, each with proof. Check the spelling of each one, then stick them in your book!`);
+}
+function handView(){
+  const have=LEAVES.filter(([id])=>ms(id).saved&&ms(id).text);
+  const pick=have.find(([id])=>id===S.hand.pick)||have[0];
+  const text=pick?ms(pick[0]).text:`The best writing sounds like me.`;
+  const n=words(text).length,lines=Math.max(1,Math.ceil(n/9));
+  const ticks=S.hand.ticks||[],all=HAND_TICKS.every((_,i)=>ticks[i]),d=ms('polish');
+  const elig=(d.stars||0)>=4,can=all&&(!d.saved||(!d.shiny&&elig));
+  const need=!all?'Tick all six to earn your sticker.':!d.saved?(elig?'Beautiful work. This one will be shiny!':'Beautiful work. Go get your sticker!'):d.shiny?'Copy another answer any time you like.':elig?'You earned enough stars to make it shiny.':'Earn 4 stars in the mistake hunt to make it shiny.';
+  return `<div class="write"><div><h2 class="prompt" style="max-width:none">Now write it by hand</h2>
+   <p class="aside" style="font-size:16px;color:var(--ink)">Typing is good practice, but your own handwriting on real paper is where the magic happens. Grab lined paper and copy this answer in your neatest writing.</p>
+   ${have.length>1?`<div class="picks" role="group" aria-label="Choose an answer to copy">${have.map(([id,label])=>`<button type="button" class="mini" data-act="hpick" data-id="${id}" aria-pressed="${pick[0]===id}">${byId[id].title}</button>`).join('')}</div>`:''}
+   ${have.length?'':`<p class="aside">You have not finished a writing mission yet, so here is a sentence to practice with. Come back when you have an answer of your own.</p>`}
+   <p class="model lines hand">${esc(text)}</p>
+   <p class="planner">Space planner: this is ${n} words. About 9 handwritten words fit on one notebook line, so plan for ${lines} ${lines===1?'line':'lines'}. If you only have a few lines, trim your answer before you start.</p></div>
+   <aside class="w-side"><h3>Tick each one when it is true</h3><ul class="ticks">${HAND_TICKS.map((t,i)=>`<li><label><input type="checkbox" id="ht${i}" data-tick="hand" data-i="${i}" ${ticks[i]?'checked':''}><span>${t}</span></label></li>`).join('')}</ul>
+   <button class="btn big" type="button" data-act="handDone" ${can?'':'disabled'}>${d.saved?(can?'Make my sticker shiny':'Sticker earned'):'Stick it in my book'}</button><p class="need">${need}</p></aside></div>`;
+}
+function bookView(){
+  const done=LEAVES.filter(([id])=>ms(id).saved).length,ticks=S.book||[],all=BOOK_TICKS.every((_,i)=>ticks[i]),d=ms('book');
+  const ready=done===LEAVES.length&&all;
+  return `<div class="booktop"><div>${LEAVES.map(([id,label])=>{const x=ms(id),has=x.text&&x.text.trim();
+     const proofs=id==='words'&&has?S.words.filter(q=>(S.proofs[q.w]||'').trim()).map(q=>`\n${q.w}: ${S.proofs[q.w].trim()}`).join(''):'';
+     return `<section class="leaf"><div class="leaf-h"><h2>${label}</h2><button class="mini" type="button" data-act="edit" data-id="${id}">${has?'Change it':'Write it'}</button></div>${has?`<p class="model lines hand">${esc(x.text)}${proofs?`<span style="color:var(--ink-soft);font-size:16px">${esc(proofs)}</span>`:''}</p>`:`<p class="model empty">Nothing here yet. Finish the ${byId[id].title} mission to fill this page.</p>`}</section>`}).join('')}
+    <button class="mini" type="button" data-act="copyAll" ${done?'':'disabled'}>Copy all my answers</button></div>
+   <aside class="w-side"><div class="coach">${maple(ready?'yay':'hi')}<p class="bubble">${done<LEAVES.length?`You have written ${done} of 6 answers. Finish them all, then come back for the last sticker.`:`All six answers are here! Read them to someone at home and ask, "Does this sound like me?"`}</p></div>
+    <h3>Before you call it finished</h3><ul class="ticks">${BOOK_TICKS.map((t,i)=>`<li><label><input type="checkbox" id="bt${i}" data-tick="book" data-i="${i}" ${ticks[i]?'checked':''}><span>${t}</span></label></li>`).join('')}</ul>
+    <button class="btn big" type="button" data-act="bookDone" ${ready&&!d.saved?'':'disabled'}>${d.saved?'Sticker earned':'Get my author sticker'}</button>
+    <p class="need">${d.saved?'You are an author now.':ready?'You did everything. Go get it!':done<LEAVES.length?'Write all six answers first.':'Tick all four to earn the crown.'}</p></aside></div>`;
+}
+
+/* ---------- celebrating ---------- */
+function celebrate(m,shiny,upgrade){
+  const nx=nextMission();
+  $('#party').innerHTML=`<div class="party-card" role="dialog" aria-modal="true" aria-labelledby="partyT"><span class="sticker ${shiny?'shiny':''}">${sticker(m.st)}</span><h2 id="partyT">${upgrade?'It turned shiny!':shiny?'Shiny sticker!':'New sticker!'}</h2>
+   <p>${shiny?`Every check was glowing, so your ${m.title} sticker sparkles.`:`You earned the ${m.title} sticker. Come back and light every check to turn it shiny.`}</p>${maple('yay')}
+   <div class="row"><button class="btn alt" type="button" data-act="partyHome">See my sticker book</button>${nx?`<button class="btn" type="button" data-act="partyNext" data-id="${nx.id}">Next mission</button>`:''}</div></div>`;
+  $('#party').hidden=false;sfx.win();confetti();
+  const b=$('#party .btn:last-child');if(b)b.focus();
+}
+function award(m,shiny){
+  const d=ms(m.id),was=d.saved,wasShiny=d.shiny;
+  d.saved=true;if(shiny)d.shiny=true;
+  if(m.id!=='book'&&MISSIONS.slice(0,7).every(x=>ms(x.id).shiny)&&ms('book').saved)ms('book').shiny=true;
+  save();refreshTop();
+  if(!was||(shiny&&!wasShiny))celebrate(m,d.shiny,was);else{toast('Saved in your notebook.');sfx.ok();render(true)}
+}
+function openMission(id,step){
+  const m=byId[id],d=ms(id);
+  V={name:'m',id,step:step||(m.id==='book'?'book':d.saved||d.played?'write':d.learned?'play':'learn'),li:0,si:0};
+  sparkI=-1;if(V.step==='play')startPlay();render();
+}
+
+/* ---------- actions ---------- */
+const ACT={
+ home(){V={name:'home'};editName=false;askReset=false;render()},
+ open(el){openMission(el.dataset.id)},
+ edit(el){openMission(el.dataset.id,'write')},
+ step(el){V.step=el.dataset.step;V.li=0;V.si=0;if(V.step==='play')startPlay();render()},
+ stage(){const c=cur().learn[V.li];V.si=V.si<c.stages.length-1?V.si+1:0;sfx.tap();redraw()},
+ lnext(){const m=cur();if(V.li<m.learn.length-1){V.li++;V.si=0}else{ms(m.id).learned=true;save();V.step='play';startPlay()}render()},
+ lprev(){if(V.li>0){V.li--;V.si=0;render()}},
+ pick(el){const r=cur().play[G.i],k=+el.dataset.i,o=r.opts[k];
+   if(o.ok)roundWon(o.why);else{G.miss++;G.dead.push(k);G.fb=['hint',o.why];sfx.no()}redraw()},
+ plank(el){const r=cur().play[G.i],k=+el.dataset.k,j=G.slots.indexOf(null);if(j<0||G.bad)return;G.slots[j]=k;G.fb=null;sfx.tap();
+   if(!G.slots.includes(null)){
+     if(G.slots.every((v,i)=>v===i))roundWon(r.done);
+     else{G.miss++;G.bad=true;G.fb=['hint',r.hint];sfx.no();const g=G,i=G.i;setTimeout(()=>{if(G===g&&G.i===i&&!G.over){G.slots=G.slots.map(()=>null);G.bad=false;if(V.step==='play')redraw()}},1100)}}
+   redraw()},
+ unslot(el){if(G.over||G.bad)return;G.slots[+el.dataset.j]=null;redraw()},
+ bin(el){const r=cur().play[G.i],k=G.queue[0],b=+el.dataset.b;if(k==null)return;
+   if(r.cards[k].b===b){G.queue.shift();G.piles[b].push(k);G.wig=null;G.fb=null;if(!G.queue.length)roundWon(r.done,1);else sfx.tap()}
+   else{G.miss++;G.wig=true;G.fb=['hint',r.hint];sfx.no()}redraw()},
+ tok(el){const r=cur().play[G.i],i=+el.dataset.i,t=r.toks[i];
+   if(typeof t!=='string'&&t.hit){G.hits.push(i);G.wig=null;G.fb=null;if(G.hits.length===r.toks.filter(x=>x.hit).length)roundWon(r.done,1);else sfx.tap()}
+   else{G.miss++;G.wig=i;G.fb=['hint',r.miss];sfx.no()}redraw()},
+ rnext(){const m=cur();if(G.i<m.play.length-1){G.i++;initRound()}else{G.done=true;const d=ms(m.id);d.played=true;d.stars=Math.max(d.stars||0,G.got.filter(Boolean).length);save();sfx.win()}render()},
+ again(){startPlay();render()},
+ toWrite(){V.step='write';render()},
+ spark(){const s=cur().write.sparks;sparkI=(sparkI+1)%s.length;const b=$('#sparkBox');b.hidden=false;b.textContent=s[sparkI];b.style.animation='none';void b.offsetWidth;b.style.animation='';sfx.tap()},
+ starter(el){const b=$('#starterBox');b.hidden=!b.hidden;el.setAttribute('aria-expanded',!b.hidden);el.textContent=b.hidden?'Show a starter':'Hide the starter'},
+ finish(){const m=cur(),res=m.id==='words'?refreshWords(false):refreshWrite();if(!res.ok)return;save();award(m,res.all)},
+ word(el){const w=el.dataset.w,i=S.words.findIndex(x=>x.w===w);
+   if(i>=0)S.words.splice(i,1);else if(S.words.length>=4){toast('Four is the magic number. Tap a chosen word to put one back first.');sfx.no();return}else{S.words.push({w,side:el.dataset.side});sfx.tap()}
+   save();refreshWords()},
+ unword(el){S.words.splice(+el.dataset.i,1);save();refreshWords()},
+ addOwn(){const inp=$('#ownIn'),w=inp.value.trim().toLowerCase();
+   if(!w)return inp.focus();
+   if(!/^[a-z][a-z' -]{1,17}$/.test(w))return toast('Use just one word, with letters only.');
+   if(S.words.some(x=>x.w===w))return toast('You already picked that one.');
+   if(S.words.length>=4){sfx.no();return toast('Four is the magic number. Put one back first.')}
+   let side='own';for(const k in BANK)if(BANK[k].includes(w))side=k;
+   S.words.push({w,side});inp.value='';save();sfx.tap();refreshWords()},
+ hpick(el){S.hand.pick=el.dataset.id;save();redraw()},
+ handDone(){award(byId.polish,(ms('polish').stars||0)>=4)},
+ bookDone(){award(byId.book,MISSIONS.slice(0,7).every(x=>ms(x.id).shiny))},
+ copyAll(){const txt=LEAVES.filter(([id])=>ms(id).text).map(([id,label])=>label+'\n'+ms(id).text).join('\n\n');
+   try{navigator.clipboard.writeText(txt).then(()=>toast('Copied. Paste it anywhere you like.'),()=>toast('Copying did not work here. Select the words and copy them instead.'))}catch(e){toast('Copying did not work here. Select the words and copy them instead.')}},
+ wear(el){const k=el.dataset.k,look=LOOKS.find(l=>l[0]===k),have=totalStars();
+   if(have<look[2]){sfx.no();return toast(`Earn ${look[2]-have} more ${look[2]-have===1?'star':'stars'} to unlock the ${look[1].toLowerCase()}.`)}
+   S.wear=S.wear===k?'':k;save();sfx.tap();redraw()},
+ sound(){S.sound=!S.sound;save();refreshTop();if(S.sound)sfx.ok()},
+ saveName(){const v=($('#nameIn').value||'').trim().slice(0,16);S.name=v;editName=false;save();if(v)sfx.ok();redraw()},
+ editName(){editName=true;redraw();const i=$('#nameIn');if(i)i.focus()},
+ resetAsk(){askReset=true;redraw()},
+ resetNo(){askReset=false;redraw()},
+ resetYes(){try{localStorage.removeItem(KEY)}catch(e){}Object.assign(S,{name:'',wear:'',m:{},words:[],proofs:{},hand:{pick:'',ticks:[]},book:[]});askReset=false;G=null;save();render();toast('All clear. A fresh sticker book is ready.')},
+ partyHome(){$('#party').hidden=true;V={name:'home'};render()},
+ partyNext(el){$('#party').hidden=true;openMission(el.dataset.id)}
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const f=ACT[el.dataset.act];if(f)f(el)});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='ta'){ms(V.id).text=t.value;save();refreshWrite()}
+  else if(t.dataset.proof!=null){const x=S.words[+t.dataset.proof];if(x){S.proofs[x.w]=t.value;save();refreshWords(false)}}
+});
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset.tick)return;
+  if(t.dataset.tick==='hand'){S.hand.ticks=S.hand.ticks||[];S.hand.ticks[+t.dataset.i]=t.checked}else{S.book=S.book||[];S.book[+t.dataset.i]=t.checked}
+  save();sfx.tap();const id=t.id;redraw();const again=document.getElementById(id);if(again)again.focus()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.id==='nameIn'){e.preventDefault();ACT.saveName()}
+  if(e.key==='Enter'&&e.target.id==='ownIn'){e.preventDefault();ACT.addOwn()}
+  if(e.key==='Escape'&&!$('#party').hidden)ACT.partyHome();
+});
+
+/* ---------- start ---------- */
+function start(data){if(data&&data.V&&data.V.name==='m'&&byId[data.V.id]){V=data.V;if(V.step==='play')startPlay()}render()}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({V}));
+if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
+})();
+</script>
+</body>
+</html>
